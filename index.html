@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Ekonomi | Kelas 12 SMA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            main {
+                padding-bottom: 5.5rem;
+            }
+        }
+        /* Styling Tabel Akuntansi */
+        .acc-table th, .acc-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.55rem 0.75rem;
+        }
+        .acc-table th {
+            background-color: #f1f5f9;
+            font-weight: 700;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- ==================== HEADER / TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">Ruang Belajar <span class="text-brand-600">Ekonomi</span></h1>
+                    <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Akuntansi & Siklus Jasa • Kelas XII SMA</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="navigateTo('dashboard')" id="nav-desk-dashboard" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="navigateTo('materi')" id="nav-desk-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Materi Akuntansi
+                </button>
+                <button onclick="navigateTo('contoh')" id="nav-desk-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-stairs"></i> Contoh Bertahap
+                </button>
+                <button onclick="navigateTo('evaluasi')" id="nav-desk-evaluasi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> Bank Soal & Kuis
+                </button>
+            </nav>
+
+            <!-- Quick Progress Badge -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-award text-brand-600 text-sm"></i>
+                    <span class="text-xs font-semibold text-brand-900">Progres: <span id="header-progress-text">0%</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view-section fade-in space-y-6">
+            <!-- Hero Welcome Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-800 via-indigo-700 to-teal-700 text-white p-6 sm:p-10 shadow-xl shadow-brand-900/10">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-graduation-cap"></i> Ekonomi Akuntansi • Kelas XII SMA
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Pahami Logika Akuntansi & Siklus Perusahaan Jasa!
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Belajar mandiri mulai dari Akuntansi sebagai Sistem Informasi, Persamaan Dasar Akuntansi, hingga penyusunan Laporan Keuangan Perusahaan Jasa lengkap dengan pembahasan bertahap dan bank soal acak otomatis.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="navigateTo('materi')" class="px-5 py-3 rounded-xl bg-white text-brand-700 font-bold text-sm shadow-md hover:bg-brand-50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Pelajari 3 Bab Utama
+                        </button>
+                        <button onclick="navigateTo('evaluasi')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Mulai Evaluasi Kuis
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative Shapes -->
+                <div class="hidden lg:block absolute -right-8 -bottom-14 opacity-15 pointer-events-none">
+                    <i class="fa-solid fa-file-invoice-dollar text-[230px]"></i>
+                </div>
+            </div>
+
+            <!-- Statistik Progres Belajar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Bab Materi Selesai</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-modul-done">0</span> <span class="text-sm font-normal text-slate-400">/ 3 Bab</span></p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Skor Tertinggi (KKM 75)</p>
+                        <p class="text-2xl font-display font-bold text-slate-800" id="stat-high-score">-</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Sesi Kuis Selesai</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-quiz-count">0</span> <span class="text-sm font-normal text-slate-400">Sesi</span></p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Bank Soal Perlu Diulang</p>
+                        <p class="text-2xl font-display font-bold text-slate-800"><span id="stat-wrong-bank">0</span> <span class="text-sm font-normal text-slate-400">Soal</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid: Peta 3 Bab & Riwayat Nilai -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Daftar 3 Bab -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brand-600"></i> Peta Belajar Akuntansi Kelas XII
+                        </h3>
+                        <span class="text-xs text-slate-500">Klik bab untuk mulai belajar</span>
+                    </div>
+                    <div id="dashboard-module-list" class="space-y-3.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Riwayat Hasil Kuis & Pengaturan Progres -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-teal-600"></i> Riwayat Nilai Kuis
+                            </h3>
+                        </div>
+                        <div id="dashboard-history-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-hard-drive mr-1"></i> Tersimpan otomatis lokal</span>
+                        <button onclick="openResetModal()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Reset Progres Belajar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: MODUL MATERI ==================== -->
+        <section id="view-materi" class="view-section hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sidebar Daftar Bab -->
+                <aside class="lg:col-span-4 xl:col-span-3 space-y-3">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs sticky top-20">
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-400 mb-3 px-2">Daftar Bab Akuntansi</h3>
+                        <div id="materi-sidebar-list" class="space-y-2">
+                            <!-- Rendered via JS -->
+                        </div>
+
+                        <!-- Quick Reference Box: Aturan Debit Kredit -->
+                        <div class="mt-5 p-3.5 rounded-xl bg-slate-900 text-white text-xs space-y-2">
+                            <p class="font-display font-bold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-key"></i> Kunci Saldo Normal Akun
+                            </p>
+                            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                                <div class="bg-slate-800 p-2 rounded-lg">
+                                    <span class="text-emerald-400 font-bold block">DEBIT (+)</span>
+                                    Aset (Harta), Beban, Prive
+                                </div>
+                                <div class="bg-slate-800 p-2 rounded-lg">
+                                    <span class="text-sky-400 font-bold block">KREDIT (+)</span>
+                                    Liabilitas (Utang), Ekuitas (Modal), Pendapatan
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Konten Materi Utama -->
+                <div class="lg:col-span-8 xl:col-span-9">
+                    <div id="materi-content-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CONTOH SOAL & PEMBAHASAN BERTAHAP ==================== -->
+        <section id="view-contoh" class="view-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-2">SIMULASI PENYELESAIAN BERTAHAP</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Contoh Soal & Pembahasan Langkah demi Langkah</h2>
+                        <p class="text-sm text-slate-600 mt-1">Buka langkah satu per satu untuk melatih alur analisis (Identifikasi → Aturan Debit/Kredit → Perhitungan/Jurnal → Kesimpulan).</p>
+                    </div>
+                    <!-- Filter Topik Contoh Soal -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label for="filter-contoh-topik" class="text-xs font-semibold text-slate-500">Filter Bab:</label>
+                        <select id="filter-contoh-topik" onchange="renderContohSoal()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="all">Semua Bab (12 Soal)</option>
+                            <option value="1">Bab 1: Sistem Informasi Akuntansi (3 Soal)</option>
+                            <option value="2">Bab 2: Persamaan Dasar Akuntansi (4 Soal)</option>
+                            <option value="3">Bab 3: Siklus Perusahaan Jasa (5 Soal)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contoh-soal-list" class="space-y-5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: EVALUASI & BANK SOAL ==================== -->
+        <section id="view-evaluasi" class="view-section hidden fade-in">
+            
+            <!-- SUB-VIEW 4A: PENGATURAN KUIS (SETUP) -->
+            <div id="quiz-setup-panel" class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Evaluasi Mandiri Akuntansi</h2>
+                        <p class="text-sm text-slate-600 mt-2">
+                            Bank soal terdiri dari <strong>36 soal pilihan ganda</strong>. Urutan nomor dan pilihan jawaban (A, B, C, D) diacak otomatis setiap sesi baru. KKM ketuntasan adalah <strong>75</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Banner Ulangi Soal yang Salah (Jika ada dari riwayat sebelumnya) -->
+                    <div id="retry-wrong-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-amber-900">Tersimpan <span id="retry-wrong-count">0</span> Soal yang Masih Keliru!</h4>
+                                <p class="text-xs text-amber-700 mt-0.5">Ulangi soal-soal yang sebelumnya dijawab salah untuk menuntaskan pemahamanmu.</p>
+                            </div>
+                        </div>
+                        <button onclick="startWrongQuestionsQuiz()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition shrink-0">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Latih Soal Salah
+                        </button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Pilih Jumlah Soal -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-3">1. Pilih Jumlah Soal Evaluasi:</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="selectQuizCount(10)" id="btn-count-10" class="quiz-count-btn p-4 rounded-2xl border-2 border-brand-600 bg-brand-50 text-brand-900 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">10</span>
+                                    <span class="text-xs font-medium text-brand-700">Soal (Cepat)</span>
+                                </button>
+                                <button type="button" onclick="selectQuizCount(20)" id="btn-count-20" class="quiz-count-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-brand-300 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">20</span>
+                                    <span class="text-xs font-medium text-slate-500">Soal (Standar)</span>
+                                </button>
+                                <button type="button" onclick="selectQuizCount(30)" id="btn-count-30" class="quiz-count-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-brand-300 text-center transition">
+                                    <span class="block font-display text-2xl font-extrabold">30</span>
+                                    <span class="text-xs font-medium text-slate-500">Soal (Komprehensif)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pilih Cakupan Materi -->
+                        <div>
+                            <label for="quiz-topic-select" class="block text-sm font-bold text-slate-800 mb-2">2. Pilih Cakupan Materi:</label>
+                            <select id="quiz-topic-select" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl p-3.5 font-medium focus:ring-2 focus:ring-brand-500 outline-none">
+                                <option value="all">Semua Bab Kelas 12 (Bank Soal 36 Nomor)</option>
+                                <option value="1">Bab 1: Akuntansi sebagai Sistem Informasi (10 Soal)</option>
+                                <option value="2">Bab 2: Persamaan Dasar Akuntansi (12 Soal)</option>
+                                <option value="3">Bab 3: Siklus Akuntansi Perusahaan Jasa (14 Soal)</option>
+                            </select>
+                            <p class="text-xs text-slate-500 mt-1.5">
+                                <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> Jika memilih per bab dengan jumlah soal melebihi ketersediaan bab tersebut, sistem akan menyesuaikan dengan seluruh stok soal pada bab itu.
+                            </p>
+                        </div>
+
+                        <!-- Tombol Mulai -->
+                        <div class="pt-2">
+                            <button onclick="startQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-display font-bold text-base shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i> Mulai Kerjakan Evaluasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 4B: PENGERJAAN KUIS AKTIF -->
+            <div id="quiz-active-panel" class="hidden space-y-5">
+                <!-- Top Bar Kuis: Progress, Timer, Submit -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-mode-badge" class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 text-xs font-bold">Mode Evaluasi</span>
+                        <span class="text-sm font-semibold text-slate-700">Soal <span id="quiz-current-num" class="text-brand-600 font-bold">1</span> dari <span id="quiz-total-num">10</span></span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl text-sm font-mono font-bold text-slate-700">
+                            <i class="fa-regular fa-clock text-brand-600"></i>
+                            <span id="quiz-timer">00:00</span>
+                        </div>
+                        <button onclick="confirmFinishQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Selesai & Nilai
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Area Soal & Pilihan -->
+                    <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs flex flex-col justify-between min-h-[380px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="question-topic-tag" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Topik</span>
+                                <span id="question-status-tag" class="text-xs font-medium text-slate-400">Belum dijawab</span>
+                            </div>
+
+                            <!-- Teks Pertanyaan -->
+                            <div id="question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6 whitespace-pre-line">
+                                <!-- Question text -->
+                            </div>
+
+                            <!-- Pilihan Jawaban A, B, C, D -->
+                            <div id="options-container" class="space-y-3">
+                                <!-- Options rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Navigasi Prev / Next -->
+                        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+                            <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+                            <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2">
+                                Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Navigasi Nomor Soal -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs h-fit">
+                        <h4 class="font-display font-bold text-sm text-slate-800 mb-3">Navigasi Nomor Soal</h4>
+                        <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-4">
+                            <!-- Grid buttons via JS -->
+                        </div>
+                        <div class="flex items-center gap-4 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Terjawab
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 4C: HASIL EVALUASI & PEMBAHASAN -->
+            <div id="quiz-result-panel" class="hidden space-y-6">
+                <!-- Kartu Skor Utama -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs text-center relative overflow-hidden">
+                    <div class="max-w-xl mx-auto space-y-4">
+                        <span id="result-badge" class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-700">
+                            Tuntas (Memenuhi KKM 75)
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Hasil Evaluasi Akuntansi</h2>
+                        
+                        <!-- Lingkaran Nilai -->
+                        <div class="py-2">
+                            <div class="inline-flex flex-col items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-brand-600 to-teal-600 text-white shadow-xl shadow-brand-500/30">
+                                <span class="text-xs uppercase font-semibold opacity-85">Skor Akhir</span>
+                                <span id="result-score" class="font-display text-4xl font-extrabold">100</span>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Benar / Salah / Waktu -->
+                        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                <p class="text-xs text-emerald-600 font-semibold">Benar</p>
+                                <p id="result-correct" class="font-display text-xl font-bold text-emerald-800">0</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                                <p class="text-xs text-rose-600 font-semibold">Salah</p>
+                                <p id="result-wrong" class="font-display text-xl font-bold text-rose-800">0</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p class="text-xs text-slate-500 font-semibold">Waktu</p>
+                                <p id="result-time" class="font-display text-xl font-bold text-slate-800">00:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Pasca Evaluasi -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                            <button id="btn-retry-session-wrong" onclick="retryCurrentSessionWrong()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> Ulangi Soal yang Salah (<span id="session-wrong-count">0</span>)
+                            </button>
+                            <button onclick="resetToQuizSetup()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Buat Sesi Kuis Baru
+                            </button>
+                            <button onclick="navigateTo('dashboard')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                                Ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap Semua Soal -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Kunci Jawaban & Pembahasan Lengkap</h3>
+                            <p class="text-xs text-slate-500">Pelajari analisis jurnal dan perhitungan setiap nomor di bawah ini.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="filterResultReview('all')" id="rev-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white">Semua</button>
+                            <button onclick="filterResultReview('wrong')" id="rev-filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Hanya yang Salah</button>
+                        </div>
+                    </div>
+
+                    <div id="result-review-list" class="space-y-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around items-center h-16 px-2 shadow-lg">
+        <button onclick="navigateTo('dashboard')" id="nav-mob-dashboard" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-house text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Beranda</span>
+        </button>
+        <button onclick="navigateTo('materi')" id="nav-mob-materi" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-book-open text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Materi</span>
+        </button>
+        <button onclick="navigateTo('contoh')" id="nav-mob-contoh" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-stairs text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Contoh</span>
+        </button>
+        <button onclick="navigateTo('evaluasi')" id="nav-mob-evaluasi" class="mob-nav-btn flex flex-col items-center justify-center w-full h-full text-slate-500">
+            <i class="fa-solid fa-pen-to-square text-lg mb-0.5"></i>
+            <span class="text-[10px] font-semibold">Evaluasi</span>
+        </button>
+    </nav>
+
+    <!-- ==================== CUSTOM MODAL DIALOG ==================== -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon-box" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i id="modal-icon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="modal-title" class="font-display font-bold text-lg text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-2.5">
+                <button id="modal-btn-cancel" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Batal
+                </button>
+                <button id="modal-btn-confirm" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-20 md:bottom-6 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-text">Progres disimpan!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /* =====================================================================
+           1. DATA MODUL MATERI LENGKAP (3 BAB UTAMA EKONOMI AKUNTANSI KELAS 12)
+           ===================================================================== */
+        const MODULES_DATA = [
+            {
+                id: 1,
+                shortTitle: "Bab 1: Sistem Informasi Akuntansi",
+                title: "Akuntansi dan Akuntansi sebagai Sistem Informasi",
+                subtitle: "Pengertian, Sejarah, Pemakai Informasi, Karakteristik Kualitas, Prinsip, Bidang, dan Etika Profesi",
+                icon: "fa-circle-info",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-brand-50 border border-brand-100">
+                            <h4 class="font-display font-bold text-brand-900 mb-1">A. Pengertian & Sejarah Singkat Akuntansi</h4>
+                            <p class="text-sm text-brand-950">Menurut <em>American Accounting Association (AAA)</em>, akuntansi adalah proses mengidentifikasi, mengukur, dan melaporkan informasi ekonomi untuk memungkinkan adanya penilaian dan keputusan yang jelas serta tegas bagi mereka yang menggunakan informasi tersebut.</p>
+                            <p class="text-sm text-brand-950 mt-2"><strong>Bapak Akuntansi Dunia:</strong> <strong>Luca Pacioli</strong> (1494) menerbitkan buku <em>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</em> yang memuat sistem pembukuan berpasangan (<em>double-entry bookkeeping</em>) di Venesia, Italia.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Pemakai Informasi Akuntansi (Internal & Eksternal)</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold mb-2">1. Pihak Internal</span>
+                                    <p class="text-sm font-bold text-slate-900">Manajemen / Pimpinan Perusahaan</p>
+                                    <p class="text-xs text-slate-600 mt-1">Menggunakan laporan akuntansi untuk menyusun perencanaan (<em>planning</em>), mengevaluasi kinerja operasional, mengendalikan biaya, dan mengambil keputusan bisnis strategis.</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                    <span class="inline-block px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 text-xs font-bold mb-2">2. Pihak Eksternal</span>
+                                    <ul class="text-xs text-slate-700 space-y-1.5">
+                                        <li><strong>Investor / Pemilik:</strong> Menilai prospek keuntungan (dividen) untuk memutuskan menambah, mempertahankan, atau menjual investasi.</li>
+                                        <li><strong>Kreditor (Bank/Supplier):</strong> Menilai kemampuan perusahaan melunasi pokok pinjaman dan bunganya tepat waktu (solvabilitas & likuiditas).</li>
+                                        <li><strong>Pemerintah (Dirjen Pajak):</strong> Menghitung besaran pajak penghasilan (PPh) dan mengawasi kepatuhan regulasi.</li>
+                                        <li><strong>Karyawan & Serikat Pekerja:</strong> Menilai stabilitas perusahaan dalam menjamin gaji, tunjangan, dan dana pensiun.</li>
+                                        <li><strong>Masyarakat/Pelanggan:</strong> Menilai kontribusi sosial perusahaan dan kelangsungan pasokan barang/jasa.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Karakteristik Kualitas Informasi Akuntansi</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">1. Relevan (Relevance)</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Informasi harus memengaruhi keputusan ekonomi pengguna (memiliki nilai prediktif dan umpan balik).</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">2. Andal / Reliabel (Reliability)</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Bebas dari pengertian yang menyesatkan, bebas dari kesalahan material, netral, dan dapat diuji kebenarannya.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">3. Dapat Dibandingkan</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Dapat dibandingkan antarperiode waktu (konsisten) maupun antarperusahaan sejenis.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">4. Dapat Dipahami</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Disajikan secara jelas dan ringkas sehingga mudah dimengerti oleh pemakai yang memiliki pengetahuan bisnis memadai.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">5. Tepat Waktu (Timeliness)</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Tersedia sebelum informasi kehilangan kapasitasnya dalam memengaruhi pengambilan keputusan.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-brand-700">6. Materialitas</strong>
+                                    <p class="text-xs text-slate-600 mt-1">Kelalaian mencantumkan pos yang nilainya cukup besar dapat memengaruhi keputusan pengguna.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Prinsip Dasar Akuntansi</h4>
+                            <ul class="text-sm space-y-1.5 list-disc list-inside bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <li><strong>Prinsip Entitas Ekonomi (Business Entity):</strong> Pemisahan tegas antara kekayaan perusahaan dengan kekayaan pribadi pemilik.</li>
+                                <li><strong>Prinsip Biaya Historis (Historical Cost):</strong> Aset dicatat sebesar harga perolehan saat transaksi terjadi.</li>
+                                <li><strong>Prinsip Kesinambungan Usaha (Going Concern):</strong> Perusahaan diasumsikan beroperasi terus-menerus di masa depan.</li>
+                                <li><strong>Prinsip Pengakuan Pendapatan (Revenue Recognition):</strong> Pendapatan diakui saat barang/jasa telah diserahkan kepada pelanggan (basis akrual).</li>
+                                <li><strong>Prinsip Mempertemukan (Matching Principle):</strong> Beban harus dipertemukan dengan pendapatan pada periode yang sama untuk menghitung laba bersih secara akurat.</li>
+                                <li><strong>Prinsip Konsistensi (Consistency):</strong> Metode akuntansi yang digunakan harus tetap sama dari periode ke periode.</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                <h4 class="font-display font-bold text-base text-slate-900 mb-2">E. Bidang-Bidang Akuntansi</h4>
+                                <ul class="text-xs space-y-1.5 text-slate-700">
+                                    <li><strong>Akuntansi Keuangan:</strong> Menyusun laporan keuangan umum sesuai standar (SAK) bagi pihak eksternal.</li>
+                                    <li><strong>Akuntansi Biaya:</strong> Menghitung dan mengendalikan biaya produksi barang (HPP).</li>
+                                    <li><strong>Akuntansi Manajemen:</strong> Menyediakan informasi khusus bagi manajemen internal untuk pengambilan keputusan.</li>
+                                    <li><strong>Akuntansi Pemeriksaan (Auditing):</strong> Pemeriksaan independen atas kewajaran laporan keuangan.</li>
+                                    <li><strong>Akuntansi Perpajakan:</strong> Menghitung dan menyusun laporan pajak sesuai UU Perpajakan.</li>
+                                    <li><strong>Akuntansi Anggaran (Budgeting):</strong> Menyusun rencana keuangan masa depan dan membandingkannya dengan realisasi.</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                                <h4 class="font-display font-bold text-base text-slate-900 mb-2">F. Profesi & Etika Profesi Akuntan</h4>
+                                <ul class="text-xs space-y-1.5 text-slate-700 mb-3">
+                                    <li><strong>Akuntan Publik (CPA):</strong> Akuntan independen yang membuka kantor jasa audit, pajak, dan konsultasi bagi masyarakat.</li>
+                                    <li><strong>Akuntan Internal (Privat):</strong> Bekerja sebagai karyawan tetap di dalam satu perusahaan.</li>
+                                    <li><strong>Akuntan Pemerintah:</strong> Bekerja di lembaga negara seperti BPK, BPKP, dan Ditjen Pajak.</li>
+                                    <li><strong>Akuntan Pendidik:</strong> Mengajar dan meneliti akuntansi (guru, dosen).</li>
+                                </ul>
+                                <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                                    <strong>5 Prinsip Etika Profesi (IAI):</strong> Integritas, Objektivitas, Kompetensi & Kehati-hatian Profesional, Kerahasiaan, serta Perilaku Profesional.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                shortTitle: "Bab 2: Persamaan Dasar Akuntansi",
+                title: "Persamaan Dasar Akuntansi (PDA)",
+                subtitle: "Konsep Aset = Liabilitas + Ekuitas, Penggolongan Akun, Analisis Transaksi, & Laporan Keuangan Sederhana",
+                icon: "fa-equals",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+                            <h4 class="font-display font-bold text-lg text-amber-400">A. Rumus Utama Persamaan Dasar Akuntansi</h4>
+                            <p class="text-xs text-slate-300">Setiap transaksi keuangan selalu memengaruhi minimal dua komponen secara seimbang (<em>balance</em>):</p>
+                            <div class="bg-slate-800 p-4 rounded-xl text-center border border-slate-700">
+                                <p class="font-display text-lg sm:text-2xl font-extrabold text-emerald-400 tracking-wide">
+                                    ASET (HARTA) = LIABILITAS (UTANG) + EKUITAS (MODAL)
+                                </p>
+                                <p class="text-xs text-slate-400 mt-2">Jika diperluas dengan unsur pendapatan, beban, dan pengambilan pribadi pemilik (prive):</p>
+                                <p class="font-mono text-xs sm:text-sm text-sky-300 mt-1">
+                                    Aset = Liabilitas + Ekuitas Awal + Pendapatan − Beban − Prive
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Penggolongan Akun (Akun Riil & Akun Nominal)</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50">
+                                    <h5 class="font-bold text-indigo-900 mb-1">1. Akun Riil (Akun Permanen / Neraca)</h5>
+                                    <p class="text-xs text-slate-600 mb-2">Akun yang saldonya terus terbawa dari satu periode ke periode berikutnya:</p>
+                                    <ul class="text-xs space-y-1 list-disc list-inside text-slate-800">
+                                        <li><strong>Aset (Kode 1):</strong> Kas, Piutang Usaha, Perlengkapan, Sewa Dibayar di Muka, Peralatan, Kendaraan, Gedung, Akumulasi Penyusutan.</li>
+                                        <li><strong>Liabilitas (Kode 2):</strong> Utang Usaha, Utang Bank, Utang Gaji, Pendapatan Diterima di Muka.</li>
+                                        <li><strong>Ekuitas (Kode 3):</strong> Modal Pemilik, Prive (mengurangi ekuitas).</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/50">
+                                    <h5 class="font-bold text-teal-900 mb-1">2. Akun Nominal (Akun Sementara / Laba Rugi)</h5>
+                                    <p class="text-xs text-slate-600 mb-2">Akun yang hanya dicatat selama satu periode berjalan dan ditutup (dinolkan) di akhir periode:</p>
+                                    <ul class="text-xs space-y-1 list-disc list-inside text-slate-800">
+                                        <li><strong>Pendapatan (Kode 4):</strong> Pendapatan Jasa, Pendapatan Komisi, Pendapatan Bunga.</li>
+                                        <li><strong>Beban (Kode 5):</strong> Beban Gaji, Beban Sewa, Beban Listrik & Air, Beban Perlengkapan, Beban Penyusutan.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Simulasi Pencatatan Transaksi ke Persamaan Dasar Akuntansi</h4>
+                            <p class="text-xs text-slate-600 mb-3">Contoh transaksi Bengkel Kilat selama bulan Januari 2026 (dalam ribuan rupiah):</p>
+                            <div class="overflow-x-auto rounded-xl border border-slate-300">
+                                <table class="w-full text-xs text-right acc-table bg-white">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left">Tgl / Transaksi</th>
+                                            <th>Kas</th>
+                                            <th>Piutang</th>
+                                            <th>Perlengkapan</th>
+                                            <th>Peralatan</th>
+                                            <th>Utang Usaha</th>
+                                            <th>Modal</th>
+                                            <th class="text-left">Keterangan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-left font-medium">1. Setor modal awal Rp20.000</td>
+                                            <td>+20.000</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>+20.000</td>
+                                            <td class="text-left">Modal Awal</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">3. Beli peralatan kredit Rp5.000</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>+5.000</td>
+                                            <td>+5.000</td>
+                                            <td>-</td>
+                                            <td class="text-left">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">5. Beli perlengkapan tunai Rp1.500</td>
+                                            <td>-1.500</td>
+                                            <td>-</td>
+                                            <td>+1.500</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td class="text-left">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">10. Terima pendapatan tunai Rp4.000</td>
+                                            <td>+4.000</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>+4.000</td>
+                                            <td class="text-left">Pendapatan Jasa</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">15. Selesai servis (belum dibayar) Rp2.500</td>
+                                            <td>-</td>
+                                            <td>+2.500</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>+2.500</td>
+                                            <td class="text-left">Pendapatan Jasa</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">20. Bayar beban gaji Rp1.200</td>
+                                            <td>-1.200</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-1.200</td>
+                                            <td class="text-left">Beban Gaji</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left font-medium">25. Pemilik ambil uang pribadi Rp800</td>
+                                            <td>-800</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>-800</td>
+                                            <td class="text-left">Prive</td>
+                                        </tr>
+                                        <tr class="bg-brand-50 font-bold text-slate-900">
+                                            <td class="text-left">SALDO AKHIR</td>
+                                            <td>20.500</td>
+                                            <td>2.500</td>
+                                            <td>1.500</td>
+                                            <td>5.000</td>
+                                            <td>5.000</td>
+                                            <td>24.500</td>
+                                            <td class="text-left text-emerald-700">Total Aset 29.500 = U+M 29.500</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Penyusunan Laporan Keuangan dari Persamaan Dasar Akuntansi</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-brand-700 text-sm block mb-1">1. Laporan Laba Rugi</strong>
+                                    <p>Membandingkan Pendapatan dan Beban:</p>
+                                    <p class="mt-2 font-mono bg-white p-2 rounded border">
+                                        Pendapatan Jasa: Rp6.500<br>
+                                        Beban Gaji: (Rp1.200)<br>
+                                        <strong>Laba Bersih: Rp5.300</strong>
+                                    </p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-teal-700 text-sm block mb-1">2. Laporan Perubahan Ekuitas</strong>
+                                    <p>Menghitung perubahan modal akhir:</p>
+                                    <p class="mt-2 font-mono bg-white p-2 rounded border">
+                                        Modal Awal: Rp20.000<br>
+                                        Laba Bersih: +Rp5.300<br>
+                                        Prive: (Rp800)<br>
+                                        <strong>Modal Akhir: Rp24.500</strong>
+                                    </p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-indigo-700 text-sm block mb-1">3. Neraca (Posisi Keuangan)</strong>
+                                    <p>Menunjukkan posisi Aset, Utang, & Modal Akhir:</p>
+                                    <p class="mt-2 font-mono bg-white p-2 rounded border">
+                                        Total Aset: Rp29.500<br>
+                                        Utang Usaha: Rp5.000<br>
+                                        Modal Akhir: Rp24.500<br>
+                                        <strong>Pasiva: Rp29.500</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                shortTitle: "Bab 3: Siklus Perusahaan Jasa",
+                title: "Siklus Akuntansi pada Perusahaan Jasa",
+                subtitle: "Tahap Pencatatan, Pengikhtisaran (Penyesuaian & Kertas Kerja), Pelaporan, hingga Jurnal Penutup & Pembalik",
+                icon: "fa-arrows-spin",
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-teal-50 border border-teal-100">
+                            <h4 class="font-display font-bold text-teal-900 mb-1">A. Karakteristik Perusahaan Jasa & Tahapan Siklus Akuntansi</h4>
+                            <p class="text-sm text-teal-950">Perusahaan jasa adalah perusahaan yang kegiatan utamanya menjual produk tidak berwujud berupa layanan/keahlian (contoh: salon, bengkel, kantor akuntan, jasa ekspedisi, perhotelan). Siklus akuntansinya terbagi menjadi 4 tahap berurutan:</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-xs font-bold text-center">
+                                <div class="p-2.5 rounded-xl bg-white border border-teal-200 text-teal-800">1. Pencatatan<br><span class="font-normal text-[11px] text-slate-500">Bukti → Jurnal → Buku Besar</span></div>
+                                <div class="p-2.5 rounded-xl bg-white border border-teal-200 text-teal-800">2. Pengikhtisaran<br><span class="font-normal text-[11px] text-slate-500">NS → AJP → Kertas Kerja</span></div>
+                                <div class="p-2.5 rounded-xl bg-white border border-teal-200 text-teal-800">3. Pelaporan<br><span class="font-normal text-[11px] text-slate-500">Laba Rugi, Ekuitas, Neraca, Arus Kas</span></div>
+                                <div class="p-2.5 rounded-xl bg-white border border-teal-200 text-teal-800">4. Penutupan<br><span class="font-normal text-[11px] text-slate-500">Jurnal Penutup → NSSP → Pembalik</span></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">B. Tahap 1: Pencatatan (Aturan Debit-Kredit, Jurnal Umum, & Buku Besar)</h4>
+                            <div class="overflow-x-auto rounded-xl border border-slate-300 mb-3">
+                                <table class="w-full text-xs text-left acc-table bg-white">
+                                    <thead>
+                                        <tr>
+                                            <th>Kelompok Akun</th>
+                                            <th>Bertambah (+)</th>
+                                            <th>Berkurang (−)</th>
+                                            <th>Saldo Normal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="font-bold">1. Aset (Harta)</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td>Kredit</td>
+                                            <td class="font-bold">Debit</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-bold">2. Liabilitas (Utang)</td>
+                                            <td>Kredit</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td class="font-bold">Kredit</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-bold">3. Ekuitas (Modal)</td>
+                                            <td>Kredit</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td class="font-bold">Kredit</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-bold">3b. Prive (Pengambilan Pemilik)</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td>Kredit</td>
+                                            <td class="font-bold">Debit</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-bold">4. Pendapatan</td>
+                                            <td>Kredit</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td class="font-bold">Kredit</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-bold">5. Beban</td>
+                                            <td class="text-emerald-700 font-bold">Debit</td>
+                                            <td>Kredit</td>
+                                            <td class="font-bold">Debit</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-xs text-slate-600"><strong>Bukti Transaksi:</strong> Kuitansi (pembayaran tunai), Faktur (transaksi kredit), Nota Kontan (pembelian/penjualan tunai), Nota Debit (pengembalian barang dibeli), Nota Kredit (penerimaan kembali barang dijual), dan Memo (internal). Setelah dicatat kronologis di <strong>Jurnal Umum</strong>, transaksi dipindahkan (<em>posting</em>) ke <strong>Buku Besar</strong> (bentuk T atau 4 kolom) sesuai kode masing-masing akun.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">C. Tahap 2: Pengikhtisaran (Jurnal Penyesuaian / AJP & Neraca Lajur)</h4>
+                            <p class="text-xs text-slate-600 mb-3"><strong>Ayat Jurnal Penyesuaian (AJP)</strong> disusun di akhir periode agar akun riil dan nominal menunjukkan saldo sebenarnya (basis akrual):</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-brand-700">1. Pemakaian Perlengkapan</strong>
+                                    <p class="mt-1">Dicatat sebesar jumlah yang <strong>terpakai</strong> (Saldo Awal − Sisa Akhir):</p>
+                                    <code class="block bg-white p-2 rounded border mt-1 font-mono">(D) Beban Perlengkapan<br>(K) Perlengkapan</code>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-brand-700">2. Beban Dibayar di Muka</strong>
+                                    <p class="mt-1">• Jika awal dicatat sebagai <strong>Aset</strong> (Sewa Dibayar di Muka) → catat yang <strong>sudah terpakai</strong>:<br><code>(D) Beban Sewa / (K) Sewa Dibayar di Muka</code></p>
+                                    <p class="mt-1">• Jika awal dicatat sebagai <strong>Beban</strong> (Beban Sewa) → catat yang <strong>belum terpakai</strong>:<br><code>(D) Sewa Dibayar di Muka / (K) Beban Sewa</code></p>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-brand-700">3. Penyusutan Aset Tetap</strong>
+                                    <p class="mt-1">Alokasi harga perolehan peralatan/gedung/kendaraan tiap periode:</p>
+                                    <code class="block bg-white p-2 rounded border mt-1 font-mono">(D) Beban Penyusutan Peralatan<br>(K) Akumulasi Penyusutan Peralatan</code>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <strong class="text-brand-700">4. Beban Terutang & Piutang Pendapatan</strong>
+                                    <p class="mt-1">• <strong>Beban yang masih harus dibayar (Gaji terutang):</strong><br><code>(D) Beban Gaji / (K) Utang Gaji</code></p>
+                                    <p class="mt-1">• <strong>Pendapatan yang masih harus diterima:</strong><br><code>(D) Piutang Usaha / (K) Pendapatan Jasa</code></p>
+                                </div>
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 md:col-span-2">
+                                    <strong class="text-brand-700">5. Pendapatan Diterima di Muka</strong>
+                                    <p class="mt-1">• Jika awal dicatat sebagai <strong>Utang</strong> (Pendapatan Diterima di Muka) → catat bagian yang <strong>sudah menjadi hak/dikerjakan</strong>: <code>(D) Pendapatan Diterima di Muka / (K) Pendapatan Jasa</code></p>
+                                    <p class="mt-1">• Jika awal dicatat sebagai <strong>Pendapatan</strong> (Pendapatan Jasa) → catat bagian yang <strong>belum dikerjakan</strong>: <code>(D) Pendapatan Jasa / (K) Pendapatan Diterima di Muka</code></p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-3"><strong>Kertas Kerja (Neraca Lajur 10 Kolom):</strong> Alat bantu menyusun laporan keuangan yang berisi kolom: (1) Neraca Saldo, (2) Penyesuaian, (3) Neraca Saldo Disesuaikan [NSD], (4) Laba Rugi [menampung akun Nominal], dan (5) Neraca [menampung akun Riil].</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mb-2">D. Tahap 3 & 4: Pelaporan, Jurnal Penutup, NSSP, & Jurnal Pembalik</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                <div class="p-4 rounded-xl bg-slate-900 text-white space-y-2">
+                                    <strong class="text-amber-400 text-sm block">4 Ayat Jurnal Penutup (Closing Entries)</strong>
+                                    <p class="text-slate-300">Bertujuan menolkan akun nominal (Pendapatan, Beban) dan Prive ke akun Modal di akhir periode:</p>
+                                    <div class="font-mono bg-slate-800 p-3 rounded-lg space-y-1.5 border border-slate-700">
+                                        <p>1. Menutup Pendapatan:<br><span class="text-emerald-300">(D) Pendapatan Jasa / (K) Ikhtisar Laba Rugi</span></p>
+                                        <p>2. Menutup Beban:<br><span class="text-rose-300">(D) Ikhtisar Laba Rugi / (K) Beban-beban</span></p>
+                                        <p>3. Menutup Saldo Laba (jika Laba):<br><span class="text-sky-300">(D) Ikhtisar Laba Rugi / (K) Modal Pemilik</span></p>
+                                        <p>4. Menutup Prive:<br><span class="text-amber-300">(D) Modal Pemilik / (K) Prive</span></p>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                                    <strong class="text-slate-900 text-sm block">NSSP & Jurnal Pembalik (Awal Periode Berikutnya)</strong>
+                                    <p class="text-slate-600"><strong>Neraca Saldo Setelah Penutupan (NSSP):</strong> Daftar saldo akun setelah jurnal penutup diposting. Isinya <strong>hanya akun riil</strong> (Aset, Liabilitas, dan Modal Akhir) karena akun nominal sudah bersaldo nol.</p>
+                                    <p class="text-slate-600 pt-1"><strong>Jurnal Pembalik (Reversing Entries):</strong> Jurnal opsional di awal periode baru untuk membalik AJP tertentu agar pencatatan periode berikutnya konsisten, yaitu:</p>
+                                    <ul class="list-disc list-inside text-slate-700 space-y-0.5">
+                                        <li>Beban yang masih harus dibayar (Utang beban)</li>
+                                        <li>Pendapatan yang masih harus diterima (Piutang pendapatan)</li>
+                                        <li>Beban dibayar di muka yang dicatat sebagai <em>beban</em></li>
+                                        <li>Pendapatan diterima di muka yang dicatat sebagai <em>pendapatan</em></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        /* =====================================================================
+           2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP (12 SOAL - 3 BAB)
+           ===================================================================== */
+        const CONTOH_SOAL_DATA = [
+            // --- BAB 1 (3 SOAL) ---
+            {
+                id: 1,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                difficulty: "Analisis Pemakai Informasi",
+                question: "PT Nusantara Logistik mengajukan permohonan kredit investasi sebesar Rp2 miliar kepada Bank Mandiri untuk membeli armada truk baru. Pihak Bank Mandiri meminta laporan keuangan PT Nusantara Logistik selama 3 tahun terakhir. Analisislah kedudukan Bank Mandiri sebagai pemakai informasi akuntansi serta tujuan utama analisis yang dilakukan bank tersebut!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Pihak Pemakai", content: "Bank Mandiri adalah lembaga keuangan yang berada di luar manajemen perusahaan (pihak eksternal) yang berpotensi memberikan pinjaman dana." },
+                    { label: "Langkah 2: Klasifikasi Berdasarkan Teori Akuntansi", content: "Dalam sistem informasi akuntansi, pihak pemberi pinjaman diklasifikasikan sebagai Kreditor (Pihak Eksternal)." },
+                    { label: "Langkah 3: Analisis Tujuan Penggunaan Laporan", content: "Kreditor menganalisis likuiditas (kemampuan bayar utang jangka pendek), solvabilitas (kemampuan bayar seluruh utang), dan rentabilitas perusahaan guna memastikan apakah perusahaan mampu melunasi pokok pinjaman beserta bunganya tepat waktu." },
+                    { label: "Langkah 4: Kesimpulan", content: "Bank Mandiri berperan sebagai Kreditor (pihak eksternal) yang menggunakan laporan keuangan untuk menilai kelayakan kredit dan kemampuan pelunasan utang perusahaan." }
+                ]
+            },
+            {
+                id: 2,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                difficulty: "Prinsip Dasar Akuntansi",
+                question: "Pemilik Salon Cantik membeli sebuah televisi seharga Rp6.000.000,00 menggunakan kas perusahaan, lalu menempatkan televisi tersebut di ruang keluarga rumah pribadinya. Bagian akuntansi menolak mencatat pembelian televisi tersebut sebagai aset peralatan salon dan mencatatnya sebagai pengambilan pribadi (Prive). Prinsip dasar akuntansi apakah yang diterapkan oleh bagian akuntansi tersebut?",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Peristiwa Ekonomi", content: "Terjadi penggunaan kas perusahaan untuk kepentingan pribadi pemilik rumah tangga, bukan untuk kegiatan operasional salon." },
+                    { label: "Langkah 2: Kaitkan dengan Prinsip Dasar Akuntansi", content: "Akuntansi mengharuskan adanya pemisahan yang tegas antara pencatatan transaksi keuangan perusahaan dengan transaksi pribadi pemilik." },
+                    { label: "Langkah 3: Nama Prinsip Akuntansi", content: "Prinsip tersebut adalah Prinsip Kesatuan Usaha / Entitas Ekonomi (Business Entity Concept)." },
+                    { label: "Langkah 4: Kesimpulan", content: "Pencatatan sebagai Prive sudah tepat sesuai Prinsip Entitas Ekonomi (Business Entity Concept) agar aset perusahaan tidak tercampur dengan harta pribadi." }
+                ]
+            },
+            {
+                id: 3,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                difficulty: "Etika Profesi Akuntan",
+                question: "Seorang akuntan internal diminta oleh direktur keuangannya untuk memanipulasi angka pendapatan agar perusahaan terlihat untung besar demi menarik investor baru. Namun, akuntan tersebut menolak tegas karena berpegang pada kode etik kejujuran dan penyajian data apa adanya. Prinsip etika profesi akuntan apakah yang dijunjung tinggi oleh akuntan tersebut?",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Dilema Etika", content: "Akuntan menghadapi tekanan untuk memalsukan laporan keuangan, namun memilih tetap jujur dan berterus terang sesuai fakta transaksi." },
+                    { label: "Langkah 2: Analisis 5 Prinsip Etika Profesi (IAI)", content: "1. Integritas: Bersikap lugas dan jujur dalam semua hubungan profesional dan bisnis.\n2. Objektivitas: Tidak membiarkan bias atau benturan kepentingan memengaruhi pertimbangan profesional." },
+                    { label: "Langkah 3: Kesimpulan", content: "Akuntan tersebut menjunjung tinggi prinsip Integritas (kejujuran mutlak) dan Objektivitas dalam menjalankan profesinya." }
+                ]
+            },
+
+            // --- BAB 2 (4 SOAL) ---
+            {
+                id: 4,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                difficulty: "Hitungan Ekuitas Akhir",
+                question: "Pada tanggal 1 Maret 2026, Tuan Ardi mendirikan Jasa Desain Grafis 'Kreatif Studio' dengan menyetor uang tunai Rp25.000.000,00 dan peralatan komputer senilai Rp15.000.000,00. Selama bulan Maret, perusahaan memperoleh pendapatan jasa Rp12.000.000,00, membayar beban operasional Rp4.500.000,00, dan Tuan Ardi mengambil kas untuk keperluan pribadi sebesar Rp1.500.000,00. Hitunglah besarnya Ekuitas (Modal) Akhir pada 31 Maret 2026!",
+                steps: [
+                    { label: "Langkah 1: Hitung Modal Awal (1 Maret 2026)", content: "Modal Awal = Setoran Kas + Setoran Peralatan\nModal Awal = Rp25.000.000 + Rp15.000.000 = Rp40.000.000,00" },
+                    { label: "Langkah 2: Hitung Laba Bersih Bulan Maret", content: "Laba Bersih = Pendapatan Jasa − Beban Operasional\nLaba Bersih = Rp12.000.000 − Rp4.500.000 = Rp7.500.000,00" },
+                    { label: "Langkah 3: Hitung Modal Akhir", content: "Modal Akhir = Modal Awal + Laba Bersih − Prive\nModal Akhir = Rp40.000.000 + Rp7.500.000 − Rp1.500.000 = Rp46.000.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Ekuitas (Modal) Akhir Kreatif Studio per 31 Maret 2026 adalah sebesar Rp46.000.000,00." }
+                ]
+            },
+            {
+                id: 5,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                difficulty: "Analisis Pengaruh Transaksi",
+                question: "Jasa Laundry Bersih membeli mesin cuci baru seharga Rp8.000.000,00. Perusahaan membayar uang muka secara tunai sebesar Rp3.000.000,00 dan sisanya akan dibayar bulan depan. Analisislah pengaruh transaksi tersebut terhadap komponen Persamaan Dasar Akuntansi!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Komponen Aset yang Berubah", content: "• Peralatan (Mesin Cuci) bertambah (+) sebesar Rp8.000.000,00\n• Kas berkurang (−) sebesar Rp3.000.000,00\n• Total perubahan bersih di sisi Aset = +Rp8.000.000 − Rp3.000.000 = +Rp5.000.000,00" },
+                    { label: "Langkah 2: Identifikasi Komponen Liabilitas/Ekuitas", content: "Sisa pembayaran yang belum dilunasi menimbulkan kewajiban perusahaan di masa depan:\n• Utang Usaha bertambah (+) sebesar Rp5.000.000,00" },
+                    { label: "Langkah 3: Uji Keseimbangan (Aset = Liabilitas + Ekuitas)", content: "Sisi Kiri (Aset) = +Rp5.000.000\nSisi Kanan (Liabilitas + Ekuitas) = +Rp5.000.000 + 0 = +Rp5.000.000 (Seimbang/Balance)." },
+                    { label: "Langkah 4: Kesimpulan", content: "Peralatan bertambah Rp8.000.000,00, Kas berkurang Rp3.000.000,00, dan Utang Usaha bertambah Rp5.000.000,00." }
+                ]
+            },
+            {
+                id: 6,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                difficulty: "Hitungan Komponen PDA",
+                question: "Pada akhir periode akuntansi, diketahui total aset CV Melati sebesar Rp95.000.000,00. Jika komposisi modal pemilik adalah 3 kali lipat dari besarnya utang usaha perusahaan, tentukan besarnya Utang Usaha dan Modal Pemilik CV Melati!",
+                steps: [
+                    { label: "Langkah 1: Tuliskan Persamaan Dasar Akuntansi", content: "Aset = Liabilitas (Utang) + Ekuitas (Modal)\nDiketahui: Aset = Rp95.000.000 dan Modal = 3 × Utang" },
+                    { label: "Langkah 2: Substitusi ke Dalam Persamaan", content: "Rp95.000.000 = Utang + (3 × Utang)\nRp95.000.000 = 4 × Utang" },
+                    { label: "Langkah 3: Hitung Nilai Utang & Modal", content: "Utang Usaha = Rp95.000.000 / 4 = Rp23.750.000,00\nModal Pemilik = 3 × Rp23.750.000 = Rp71.250.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Utang Usaha CV Melati sebesar Rp23.750.000,00 dan Modal Pemilik sebesar Rp71.250.000,00." }
+                ]
+            },
+            {
+                id: 7,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                difficulty: "Pemakaian Perlengkapan",
+                question: "Pada awal bulan, saldo akun Perlengkapan di persamaan dasar akuntansi sebesar Rp3.200.000,00. Pada akhir bulan dilakukan penghitungan fisik dan ternyata perlengkapan yang masih tersisa di gudang senilai Rp1.100.000,00. Bagaimana pencatatan penyesuaian dalam tabel Persamaan Dasar Akuntansi?",
+                steps: [
+                    { label: "Langkah 1: Hitung Perlengkapan yang Terpakai", content: "Perlengkapan Terpakai = Saldo Awal − Sisa Akhir\nPerlengkapan Terpakai = Rp3.200.000 − Rp1.100.000 = Rp2.100.000,00" },
+                    { label: "Langkah 2: Analisis Pengaruh pada PDA", content: "• Aset (Perlengkapan) berkurang (−) sebesar Rp2.100.000,00\n• Pemakaian perlengkapan merupakan beban yang mengurangi Ekuitas (Modal) (−) sebesar Rp2.100.000,00 dengan keterangan 'Beban Perlengkapan'." },
+                    { label: "Langkah 3: Kesimpulan", content: "Perlengkapan berkurang Rp2.100.000,00 dan Modal berkurang Rp2.100.000,00 (keterangan: Beban Perlengkapan)." }
+                ]
+            },
+
+            // --- BAB 3 (5 SOAL) ---
+            {
+                id: 8,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                difficulty: "Jurnal Umum Transaksi Jasa",
+                question: "Tanggal 12 April 2026, Kantor Konsultan Hukum 'Adil & Rekan' menyelesaikan jasa konsultasi hukum senilai Rp10.000.000,00. Klien baru membayar tunai sebesar Rp6.000.000,00, sedangkan sisanya akan dilunasi bulan depan. Buatlah analisis debit-kredit dan ayat Jurnal Umum untuk transaksi tersebut!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Akun yang Terpengaruh", content: "• Kas bertambah Rp6.000.000,00 (uang tunai diterima)\n• Piutang Usaha bertambah Rp4.000.000,00 (tagihan sisa kepada klien)\n• Pendapatan Jasa bertambah Rp10.000.000,00 (jasa telah selesai diberikan)" },
+                    { label: "Langkah 2: Terapkan Aturan Debit & Kredit", content: "• Kas (Aset bertambah) → dicatat di DEBIT Rp6.000.000,00\n• Piutang Usaha (Aset bertambah) → dicatat di DEBIT Rp4.000.000,00\n• Pendapatan Jasa (Pendapatan bertambah) → dicatat di KREDIT Rp10.000.000,00" },
+                    { label: "Langkah 3: Susun Ayat Jurnal Umum", content: "12 Apr 2026:\n(D) Kas ............................ Rp6.000.000,00\n(D) Piutang Usaha .................. Rp4.000.000,00\n      (K) Pendapatan Jasa ................. Rp10.000.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Total Debit (Rp10.000.000) sama dengan Total Kredit (Rp10.000.000)." }
+                ]
+            },
+            {
+                id: 9,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                difficulty: "Jurnal Penyesuaian (Sewa)",
+                question: "Pada tanggal 1 September 2026, perusahaan membayar sewa gedung untuk masa 1 tahun sebesar Rp24.000.000,00 dan saat itu dicatat pada akun 'Sewa Dibayar di Muka' (pendekatan aset). Buatlah Ayat Jurnal Penyesuaian per 31 Desember 2026!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Pendekatan Pencatatan Awal", content: "Saat pembayaran (1 Sept 2026) dicatat sebagai ASET ('Sewa Dibayar di Muka'), maka pada akhir tahun (31 Des 2026) harus dicatat bagian sewa yang SUDAH TERPAKAI / JATUH TEMPO." },
+                    { label: "Langkah 2: Hitung Waktu & Nominal Sewa Terpakai", content: "• Periode terpakai (1 Sept – 31 Des 2026) = 4 bulan (Sept, Okt, Nov, Des)\n• Sewa per bulan = Rp24.000.000 / 12 bulan = Rp2.000.000/bulan\n• Sewa terpakai 4 bulan = 4 × Rp2.000.000 = Rp8.000.000,00" },
+                    { label: "Langkah 3: Susun Ayat Jurnal Penyesuaian (31 Des 2026)", content: "(D) Beban Sewa ..................... Rp8.000.000,00\n      (K) Sewa Dibayar di Muka ............ Rp8.000.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Beban Sewa didebit Rp8.000.000,00 dan Sewa Dibayar di Muka dikredit Rp8.000.000,00." }
+                ]
+            },
+            {
+                id: 10,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                difficulty: "Jurnal Penyesuaian (Pendekatan Beban)",
+                question: "Pada tanggal 1 Oktober 2026, perusahaan membayar premi asuransi untuk 1 tahun sebesar Rp6.000.000,00 dan dicatat pada akun 'Beban Asuransi' (pendekatan beban). Buatlah Ayat Jurnal Penyesuaian per 31 Desember 2026!",
+                steps: [
+                    { label: "Langkah 1: Identifikasi Pendekatan Pencatatan Awal", content: "Karena saat pembayaran dicatat sebagai BEBAN ('Beban Asuransi'), maka pada akhir tahun (31 Des 2026) harus dicatat bagian asuransi yang BELUM TERPAKAI (masih menjadi aset)." },
+                    { label: "Langkah 2: Hitung Waktu & Nominal Belum Terpakai", content: "• Masa asuransi = 12 bulan (1 Okt 2026 – 30 Sept 2027)\n• Sudah terpakai (Okt, Nov, Des 2026) = 3 bulan\n• Belum terpakai (Jan – Sept 2027) = 9 bulan\n• Nominal belum terpakai = (9 / 12) × Rp6.000.000 = Rp4.500.000,00" },
+                    { label: "Langkah 3: Susun Ayat Jurnal Penyesuaian (31 Des 2026)", content: "(D) Asuransi Dibayar di Muka ....... Rp4.500.000,00\n      (K) Beban Asuransi .................. Rp4.500.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Asuransi Dibayar di Muka didebit Rp4.500.000,00 dan Beban Asuransi dikredit Rp4.500.000,00." }
+                ]
+            },
+            {
+                id: 11,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                difficulty: "Jurnal Penyesuaian (Gaji Terutang)",
+                question: "Perusahaan membayar gaji karyawan setiap hari Sabtu untuk 6 hari kerja (Senin–Sabtu) sebesar Rp3.000.000,00. Jika tanggal 31 Desember 2026 jatuh pada hari Kamis, buatlah Ayat Jurnal Penyesuaian untuk gaji yang masih harus dibayar!",
+                steps: [
+                    { label: "Langkah 1: Hitung Jumlah Hari Kerja yang Belum Dibayar", content: "Hari kerja dalam minggu terakhir Desember hingga 31 Desember adalah: Senin, Selasa, Rabu, Kamis = 4 hari kerja." },
+                    { label: "Langkah 2: Hitung Nominal Gaji Terutang", content: "• Upah per hari = Rp3.000.000 / 6 hari = Rp500.000/hari\n• Gaji 4 hari (Senin–Kamis) = 4 × Rp500.000 = Rp2.000.000,00" },
+                    { label: "Langkah 3: Susun Ayat Jurnal Penyesuaian (31 Des 2026)", content: "(D) Beban Gaji ..................... Rp2.000.000,00\n      (K) Utang Gaji ...................... Rp2.000.000,00" },
+                    { label: "Langkah 4: Kesimpulan", content: "Beban Gaji bertambah di Debit Rp2.000.000,00 dan Utang Gaji bertambah di Kredit Rp2.000.000,00." }
+                ]
+            },
+            {
+                id: 12,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                difficulty: "Jurnal Penutup",
+                question: "Diketahui data kolom Laba Rugi pada Kertas Kerja Salon Indah per 31 Desember 2026: Pendapatan Jasa Rp35.000.000,00, Beban Gaji Rp12.000.000,00, Beban Sewa Rp6.000.000,00, Beban Perlengkapan Rp3.000.000,00, serta akun Prive Rp2.500.000,00. Susunlah seluruh Ayat Jurnal Penutup yang diperlukan!",
+                steps: [
+                    { label: "Langkah 1: Tutup Akun Pendapatan ke Ikhtisar Laba Rugi", content: "(D) Pendapatan Jasa ................ Rp35.000.000,00\n      (K) Ikhtisar Laba Rugi .............. Rp35.000.000,00" },
+                    { label: "Langkah 2: Tutup Semua Akun Beban ke Ikhtisar Laba Rugi", content: "Total Beban = Rp12.000.000 + Rp6.000.000 + Rp3.000.000 = Rp21.000.000,00\n(D) Ikhtisar Laba Rugi ............. Rp21.000.000,00\n      (K) Beban Gaji ...................... Rp12.000.000,00\n      (K) Beban Sewa ...................... Rp6.000.000,00\n      (K) Beban Perlengkapan .............. Rp3.000.000,00" },
+                    { label: "Langkah 3: Tutup Saldo Laba Bersih ke Akun Modal", content: "Laba Bersih = Pendapatan (Rp35.000.000) − Total Beban (Rp21.000.000) = Rp14.000.000,00\n(D) Ikhtisar Laba Rugi ............. Rp14.000.000,00\n      (K) Modal Pemilik ................... Rp14.000.000,00" },
+                    { label: "Langkah 4: Tutup Akun Prive ke Akun Modal", content: "(D) Modal Pemilik .................. Rp2.500.000,00\n      (K) Prive ........................... Rp2.500.000,00" }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           3. BANK SOAL EVALUASI LENGKAP (36 SOAL PILIHAN GANDA + PEMBAHASAN)
+           ===================================================================== */
+        const QUESTION_BANK = [
+            // --- BAB 1: AKUNTANSI SEBAGAI SISTEM INFORMASI (10 SOAL) ---
+            {
+                id: 101,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Tokoh matematika Italia yang pada tahun 1494 menerbitkan buku berjudul 'Summa de Arithmetica, Geometria, Proportioni et Proportionalita' yang memuat sistem pembukuan berpasangan (double-entry) sehingga dijuluki Bapak Akuntansi Dunia adalah...",
+                options: [
+                    "Luca Pacioli",
+                    "Adam Smith",
+                    "John Maynard Keynes",
+                    "David Ricardo"
+                ],
+                correctIndex: 0,
+                explanation: "Luca Pacioli mempublikasikan sistem pembukuan berpasangan (Sistem Kontinental) di Venesia pada tahun 1494."
+            },
+            {
+                id: 102,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Pihak pemakai informasi akuntansi yang menggunakan laporan keuangan untuk menilai kemampuan perusahaan melunasi pinjaman beserta bunganya pada saat jatuh tempo adalah...",
+                options: [
+                    "Kreditor",
+                    "Manajer pemasaran",
+                    "Direktorat Jenderal Pajak",
+                    "Serikat pekerja"
+                ],
+                correctIndex: 0,
+                explanation: "Kreditor (bank atau pemasok kredit) membutuhkan laporan keuangan untuk menilai likuiditas dan solvabilitas perusahaan sebelum dan selama pemberian kredit."
+            },
+            {
+                id: 103,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Satu-satunya pemakai informasi akuntansi yang dikategorikan sebagai pihak internal perusahaan dan berperan menyusun perencanaan serta pengendalian operasional adalah...",
+                options: [
+                    "Manajemen perusahaan",
+                    "Investor pemegang saham",
+                    "Akuntan publik",
+                    "Otoritas Jasa Keuangan"
+                ],
+                correctIndex: 0,
+                explanation: "Manajemen (pimpinan perusahaan) adalah pihak internal yang mengelola langsung operasional perusahaan."
+            },
+            {
+                id: 104,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Karakteristik kualitas informasi akuntansi yang mensyaratkan bahwa laporan keuangan harus bebas dari pengertian yang menyesatkan, bebas dari kesalahan material, serta disajikan secara jujur dan netral adalah...",
+                options: [
+                    "Andal / Reliabel (Reliability)",
+                    "Dapat dibandingkan (Comparability)",
+                    "Tepat waktu (Timeliness)",
+                    "Konsisten (Consistency)"
+                ],
+                correctIndex: 0,
+                explanation: "Andal (Reliability) berarti informasi dapat dipercaya, netral, disajikan secara jujur, dan dapat diverifikasi."
+            },
+            {
+                id: 105,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Sebuah perusahaan membeli sebidang tanah pada tahun 2020 seharga Rp400.000.000,00. Meskipun harga pasar tanah tersebut pada tahun 2026 naik menjadi Rp650.000.000,00, perusahaan tetap mencatat nilai tanah di neraca sebesar Rp400.000.000,00. Pencatatan ini sesuai dengan...",
+                options: [
+                    "Prinsip Biaya Historis (Historical Cost Principle)",
+                    "Prinsip Pengakuan Pendapatan (Revenue Recognition)",
+                    "Prinsip Mempertemukan (Matching Principle)",
+                    "Prinsip Pengungkapan Penuh (Full Disclosure)"
+                ],
+                correctIndex: 0,
+                explanation: "Prinsip Biaya Historis mengharuskan aset dicatat sebesar harga perolehan (biaya sesungguhnya) pada saat transaksi terjadi."
+            },
+            {
+                id: 106,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Prinsip dasar akuntansi yang mengharuskan pemisahan secara tegas antara harta kekayaan perusahaan dengan harta kekayaan pribadi pemilik disebut...",
+                options: [
+                    "Prinsip Entitas Ekonomi (Business Entity)",
+                    "Prinsip Kesinambungan Usaha (Going Concern)",
+                    "Prinsip Konsistensi (Consistency)",
+                    "Prinsip Satuan Moneter (Monetary Unit)"
+                ],
+                correctIndex: 0,
+                explanation: "Prinsip Entitas Ekonomi (Business Entity) memandang perusahaan sebagai unit ekonomi yang berdiri sendiri dan terpisah dari pemiliknya."
+            },
+            {
+                id: 107,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Bidang akuntansi yang secara khusus menangani pemeriksaan laporan keuangan secara independen untuk memberikan opini mengenai kewajaran penyajian laporan keuangan sesuai Standar Akuntansi Keuangan (SAK) adalah...",
+                options: [
+                    "Akuntansi Pemeriksaan (Auditing)",
+                    "Akuntansi Biaya (Cost Accounting)",
+                    "Akuntansi Anggaran (Budgeting)",
+                    "Akuntansi Pemerintahan (Governmental Accounting)"
+                ],
+                correctIndex: 0,
+                explanation: "Auditing adalah bidang akuntansi yang melakukan pemeriksaan independen atas laporan keuangan untuk menilai kewajarannya."
+            },
+            {
+                id: 108,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Akuntan independen yang mendirikan kantor jasa sendiri untuk memberikan layanan audit, konsultasi pajak, dan penyusunan sistem akuntansi bagi masyarakat atau perusahaan klien disebut...",
+                options: [
+                    "Akuntan Publik",
+                    "Akuntan Internal",
+                    "Akuntan Pemerintah",
+                    "Akuntan Pendidik"
+                ],
+                correctIndex: 0,
+                explanation: "Akuntan Publik adalah akuntan bersertifikat (CPA) yang bekerja secara independen melayani berbagai klien."
+            },
+            {
+                id: 109,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Seorang auditor menolak menerima hadiah mobil dari perusahaan yang sedang diauditnya agar penilaiannya tetap adil dan tidak memihak. Sikap auditor ini mencerminkan prinsip etika profesi...",
+                options: [
+                    "Objektivitas",
+                    "Kerahasiaan",
+                    "Kompetensi profesional",
+                    "Perilaku profesional"
+                ],
+                correctIndex: 0,
+                explanation: "Objektivitas menuntut akuntan bersikap adil, tidak memihak, dan bebas dari benturan kepentingan."
+            },
+            {
+                id: 110,
+                topicId: 1,
+                topicName: "Bab 1: Sistem Informasi Akuntansi",
+                question: "Laporan keuangan perusahaan disusun dengan menggunakan metode penyusutan yang sama dari tahun ke tahun agar data antarperiode dapat dibandingkan secara akurat. Hal ini menerapkan prinsip...",
+                options: [
+                    "Konsistensi (Consistency)",
+                    "Materialitas (Materiality)",
+                    "Konservatisme (Conservatism)",
+                    "Objektivitas (Objectivity)"
+                ],
+                correctIndex: 0,
+                explanation: "Prinsip Konsistensi mengharuskan perusahaan menerapkan metode akuntansi yang sama secara berkelanjutan dari periode ke periode."
+            },
+
+            // --- BAB 2: PERSAMAAN DASAR AKUNTANSI (12 SOAL) ---
+            {
+                id: 201,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Rumus dasar yang menjadi fondasi pencatatan seluruh transaksi keuangan dalam Persamaan Dasar Akuntansi adalah...",
+                options: [
+                    "Aset = Liabilitas + Ekuitas",
+                    "Aset = Ekuitas − Liabilitas",
+                    "Liabilitas = Aset + Ekuitas",
+                    "Ekuitas = Pendapatan − Beban"
+                ],
+                correctIndex: 0,
+                explanation: "Persamaan Dasar Akuntansi menyatakan bahwa seluruh sumber daya yang dimiliki perusahaan (Aset) berasal dari klaim kreditor (Liabilitas) dan pemilik (Ekuitas): Aset = Liabilitas + Ekuitas."
+            },
+            {
+                id: 202,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Kelompok akun berikut yang seluruhnya termasuk ke dalam Akun Riil (Akun Permanen) adalah...",
+                options: [
+                    "Kas, Piutang Usaha, Utang Bank, dan Modal Pemilik",
+                    "Kas, Pendapatan Jasa, Beban Gaji, dan Prive",
+                    "Perlengkapan, Peralatan, Beban Sewa, dan Utang Usaha",
+                    "Piutang Usaha, Pendapatan Bunga, Beban Listrik, dan Modal"
+                ],
+                correctIndex: 0,
+                explanation: "Akun riil terdiri dari kelompok Aset, Liabilitas, dan Ekuitas (termasuk Prive). Pendapatan dan Beban adalah akun nominal."
+            },
+            {
+                id: 203,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Bengkel Maju membeli peralatan servis secara kredit seharga Rp7.500.000,00. Pengaruh transaksi ini terhadap Persamaan Dasar Akuntansi adalah...",
+                options: [
+                    "Peralatan bertambah Rp7.500.000,00 dan Utang Usaha bertambah Rp7.500.000,00",
+                    "Peralatan bertambah Rp7.500.000,00 dan Kas berkurang Rp7.500.000,00",
+                    "Peralatan bertambah Rp7.500.000,00 dan Modal bertambah Rp7.500.000,00",
+                    "Kas berkurang Rp7.500.000,00 dan Utang Usaha berkurang Rp7.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Pembelian peralatan secara kredit menambah aset (Peralatan +) dan sekaligus menambah kewajiban (Utang Usaha +) sebesar Rp7.500.000,00."
+            },
+            {
+                id: 204,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Diterima pelunasan piutang dari pelanggan atas jasa yang telah diselesaikan bulan lalu sebesar Rp3.000.000,00. Analisis pengaruh transaksi tersebut adalah...",
+                options: [
+                    "Kas bertambah Rp3.000.000,00 dan Piutang Usaha berkurang Rp3.000.000,00",
+                    "Kas bertambah Rp3.000.000,00 dan Modal bertambah Rp3.000.000,00",
+                    "Kas bertambah Rp3.000.000,00 dan Utang Usaha berkurang Rp3.000.000,00",
+                    "Piutang Usaha bertambah Rp3.000.000,00 dan Modal bertambah Rp3.000.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Pelunasan piutang hanya mengubah komposisi aset: Kas bertambah (+) Rp3.000.000,00 dan Piutang Usaha berkurang (−) Rp3.000.000,00. Modal tidak berubah karena pendapatan sudah diakui saat jasa selesai bulan lalu."
+            },
+            {
+                id: 205,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Pemilik perusahaan mengambil uang tunai dari kas perusahaan sebesar Rp1.200.000,00 untuk membayar biaya sekolah anaknya (Prive). Pengaruhnya terhadap Persamaan Dasar Akuntansi adalah...",
+                options: [
+                    "Kas berkurang Rp1.200.000,00 dan Ekuitas (Modal) berkurang Rp1.200.000,00",
+                    "Kas berkurang Rp1.200.000,00 dan Beban Gaji bertambah Rp1.200.000,00",
+                    "Kas berkurang Rp1.200.000,00 dan Piutang bertambah Rp1.200.000,00",
+                    "Utang Usaha bertambah Rp1.200.000,00 dan Modal berkurang Rp1.200.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Pengambilan pribadi pemilik (Prive) mengurangi aset berupa Kas (−) dan mengurangi Ekuitas/Modal pemilik (−)."
+            },
+            {
+                id: 206,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Diketahui data keuangan Salon Ayu per 31 Desember 2026: Kas Rp15.000.000,00, Piutang Usaha Rp4.000.000,00, Perlengkapan Rp2.500.000,00, Peralatan Rp18.500.000,00, dan Utang Usaha Rp9.000.000,00. Besarnya Ekuitas (Modal) Salon Ayu adalah...",
+                options: [
+                    "Rp31.000.000,00",
+                    "Rp40.000.000,00",
+                    "Rp49.000.000,00",
+                    "Rp27.000.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Total Aset = 15 jt + 4 jt + 2,5 jt + 18,5 jt = Rp40.000.000,00. Berdasarkan rumus Aset = Liabilitas + Ekuitas, maka Ekuitas = Rp40.000.000 − Rp9.000.000 = Rp31.000.000,00."
+            },
+            {
+                id: 207,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Jasa Ekspedisi Cepat menyelesaikan pengiriman barang klien senilai Rp5.500.000,00, namun pembayaran baru akan diterima 2 minggu lagi. Pencatatan transaksi ini dalam Persamaan Dasar Akuntansi adalah...",
+                options: [
+                    "Piutang Usaha bertambah Rp5.500.000,00 dan Modal bertambah Rp5.500.000,00",
+                    "Kas bertambah Rp5.500.000,00 dan Modal bertambah Rp5.500.000,00",
+                    "Piutang Usaha bertambah Rp5.500.000,00 dan Utang bertambah Rp5.500.000,00",
+                    "Kas berkurang Rp5.500.000,00 dan Piutang bertambah Rp5.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Sesuai basis akrual, pendapatan sudah diakui saat jasa selesai dikerjakan sehingga menambah Modal (+), dan karena belum dibayar tunai maka dicatat sebagai Piutang Usaha (+)."
+            },
+            {
+                id: 208,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Perusahaan melunasi utang usaha kepada pemasok sebesar Rp4.200.000,00 secara tunai. Pengaruh transaksi ini adalah...",
+                options: [
+                    "Kas berkurang Rp4.200.000,00 dan Utang Usaha berkurang Rp4.200.000,00",
+                    "Kas berkurang Rp4.200.000,00 dan Modal berkurang Rp4.200.000,00",
+                    "Piutang berkurang Rp4.200.000,00 dan Utang Usaha berkurang Rp4.200.000,00",
+                    "Kas bertambah Rp4.200.000,00 dan Utang Usaha berkurang Rp4.200.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Membayar utang mengurangi Kas (−) di sisi aset dan mengurangi Utang Usaha (−) di sisi liabilitas."
+            },
+            {
+                id: 209,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Data akuntansi Studio Foto Prima menunjukkan: Modal Awal Rp30.000.000,00, Pendapatan Jasa Rp14.500.000,00, Beban Gaji Rp4.000.000,00, Beban Listrik Rp1.500.000,00, dan Prive Rp2.000.000,00. Besarnya Modal Akhir adalah...",
+                options: [
+                    "Rp37.000.000,00",
+                    "Rp39.000.000,00",
+                    "Rp41.000.000,00",
+                    "Rp35.000.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Laba Bersih = 14,5 jt − (4 jt + 1,5 jt) = Rp9.000.000,00. Modal Akhir = Modal Awal (30 jt) + Laba Bersih (9 jt) − Prive (2 jt) = Rp37.000.000,00."
+            },
+            {
+                id: 210,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Laporan keuangan yang disusun pertama kali berdasarkan data persamaan dasar akuntansi untuk mengetahui kinerja profitabilitas perusahaan selama satu periode adalah...",
+                options: [
+                    "Laporan Laba Rugi (Income Statement)",
+                    "Laporan Perubahan Ekuitas (Statement of Owner's Equity)",
+                    "Neraca / Laporan Posisi Keuangan (Balance Sheet)",
+                    "Laporan Arus Kas (Cash Flow Statement)"
+                ],
+                correctIndex: 0,
+                explanation: "Urutan penyusunan laporan keuangan adalah: (1) Laporan Laba Rugi (menghasilkan laba/rugi bersih) → (2) Laporan Perubahan Ekuitas → (3) Neraca → (4) Laporan Arus Kas."
+            },
+            {
+                id: 211,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Jika dalam satu periode akuntansi total Aset perusahaan meningkat sebesar Rp18.000.000,00 dan pada periode yang sama total Liabilitas meningkat sebesar Rp6.500.000,00, maka perubahan yang terjadi pada Ekuitas adalah...",
+                options: [
+                    "Ekuitas meningkat sebesar Rp11.500.000,00",
+                    "Ekuitas meningkat sebesar Rp24.500.000,00",
+                    "Ekuitas menurun sebesar Rp11.500.000,00",
+                    "Ekuitas meningkat sebesar Rp6.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "ΔAset = ΔLiabilitas + ΔEkuitas → +18.000.000 = +6.500.000 + ΔEkuitas → ΔEkuitas = +Rp11.500.000,00."
+            },
+            {
+                id: 212,
+                topicId: 2,
+                topicName: "Bab 2: Persamaan Dasar Akuntansi",
+                question: "Perusahaan membeli perlengkapan kantor seharga Rp2.400.000,00, dibayar tunai Rp1.000.000,00 dan sisanya dibayar bulan depan. Pengaruh transaksi ini pada tabel persamaan dasar akuntansi adalah...",
+                options: [
+                    "Perlengkapan +Rp2.400.000,00; Kas −Rp1.000.000,00; Utang Usaha +Rp1.400.000,00",
+                    "Perlengkapan +Rp2.400.000,00; Kas −Rp2.400.000,00",
+                    "Perlengkapan +Rp1.000.000,00; Utang Usaha +Rp1.400.000,00; Modal +Rp2.400.000,00",
+                    "Kas −Rp1.000.000,00; Utang Usaha −Rp1.400.000,00; Modal −Rp2.400.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Perlengkapan bertambah senilai total pembelian (+Rp2.400.000), Kas berkurang sebesar yang dibayar tunai (−Rp1.000.000), dan sisa kewajiban menambah Utang Usaha (+Rp1.400.000)."
+            },
+
+            // --- BAB 3: SIKLUS AKUNTANSI PERUSAHAAN JASA (14 SOAL) ---
+            {
+                id: 301,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Aturan mekanisme debit dan kredit yang benar untuk akun-akun berikut apabila mengalami penambahan saldo adalah...",
+                options: [
+                    "Aset di Debit, Liabilitas di Kredit, Ekuitas di Kredit, Pendapatan di Kredit, Beban di Debit",
+                    "Aset di Debit, Liabilitas di Debit, Ekuitas di Kredit, Pendapatan di Debit, Beban di Kredit",
+                    "Aset di Kredit, Liabilitas di Kredit, Ekuitas di Debit, Pendapatan di Kredit, Beban di Debit",
+                    "Aset di Debit, Liabilitas di Kredit, Ekuitas di Kredit, Pendapatan di Debit, Beban di Kredit"
+                ],
+                correctIndex: 0,
+                explanation: "Akun bersaldo normal Debit (bertambah di Debit): Aset, Prive, dan Beban. Akun bersaldo normal Kredit (bertambah di Kredit): Liabilitas, Ekuitas, dan Pendapatan."
+            },
+            {
+                id: 302,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Bukti transaksi yang dibuat oleh penjual karena menerima kembali barang yang telah dijual (retur penjualan) atau memberikan pengurangan harga kepada pembeli disebut...",
+                options: [
+                    "Nota Kredit",
+                    "Nota Debit",
+                    "Nota Kontan",
+                    "Kuitansi"
+                ],
+                correctIndex: 0,
+                explanation: "Nota Kredit diterbitkan penjual untuk mengkredit (mengurangi) piutang pembeli akibat retur penjualan, sedangkan Nota Debit diterbitkan pembeli saat meretur barang."
+            },
+            {
+                id: 303,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Pada tanggal 8 Mei 2026, Biro Perjalanan Wisata menerima uang tunai Rp9.000.000,00 dari pelanggan atas paket wisata yang telah selesai dilaksanakan. Jurnal umum yang tepat untuk mencatat transaksi tersebut adalah...",
+                options: [
+                    "(D) Kas Rp9.000.000,00 ; (K) Pendapatan Jasa Rp9.000.000,00",
+                    "(D) Pendapatan Jasa Rp9.000.000,00 ; (K) Kas Rp9.000.000,00",
+                    "(D) Piutang Usaha Rp9.000.000,00 ; (K) Pendapatan Jasa Rp9.000.000,00",
+                    "(D) Kas Rp9.000.000,00 ; (K) Modal Rp9.000.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Kas bertambah dicatat di Debit Rp9.000.000,00 dan Pendapatan Jasa bertambah dicatat di Kredit Rp9.000.000,00."
+            },
+            {
+                id: 304,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Proses memindahkan catatan transaksi dari Jurnal Umum ke dalam masing-masing akun buku besar sesuai dengan penggolongan akunnya disebut...",
+                options: [
+                    "Posting",
+                    "Journalizing",
+                    "Adjusting",
+                    "Closing"
+                ],
+                correctIndex: 0,
+                explanation: "Posting adalah proses pemindahbukuan angka-angka dari jurnal ke akun buku besar yang bersangkutan."
+            },
+            {
+                id: 305,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Pada neraca saldo 31 Desember 2026 terdapat akun Perlengkapan bersaldo debit Rp4.800.000,00. Setelah dilakukan pemeriksaan fisik akhir tahun, perlengkapan yang masih tersisa senilai Rp1.300.000,00. Ayat jurnal penyesuaian yang benar adalah...",
+                options: [
+                    "(D) Beban Perlengkapan Rp3.500.000,00 ; (K) Perlengkapan Rp3.500.000,00",
+                    "(D) Beban Perlengkapan Rp1.300.000,00 ; (K) Perlengkapan Rp1.300.000,00",
+                    "(D) Perlengkapan Rp3.500.000,00 ; (K) Beban Perlengkapan Rp3.500.000,00",
+                    "(D) Perlengkapan Rp1.300.000,00 ; (K) Beban Perlengkapan Rp1.300.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Penyesuaian perlengkapan dicatat sebesar jumlah yang terpakai = Rp4.800.000 − Rp1.300.000 = Rp3.500.000,00 dengan mendebit Beban Perlengkapan dan mengkredit Perlengkapan."
+            },
+            {
+                id: 306,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Pada tanggal 1 Agustus 2026 dibayar sewa kantor untuk 1 tahun sebesar Rp18.000.000,00 dan dicatat sebagai 'Sewa Dibayar di Muka'. Ayat jurnal penyesuaian per 31 Desember 2026 adalah...",
+                options: [
+                    "(D) Beban Sewa Rp7.500.000,00 ; (K) Sewa Dibayar di Muka Rp7.500.000,00",
+                    "(D) Beban Sewa Rp10.500.000,00 ; (K) Sewa Dibayar di Muka Rp10.500.000,00",
+                    "(D) Sewa Dibayar di Muka Rp7.500.000,00 ; (K) Beban Sewa Rp7.500.000,00",
+                    "(D) Sewa Dibayar di Muka Rp10.500.000,00 ; (K) Beban Sewa Rp10.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Dicatat sebagai aset saat bayar → catat yang sudah terpakai (1 Ags – 31 Des = 5 bulan). Nominal = (5/12) × Rp18.000.000 = Rp7.500.000,00. Jurnal: (D) Beban Sewa, (K) Sewa Dibayar di Muka."
+            },
+            {
+                id: 307,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Pada tanggal 1 November 2026 dibayar beban iklan untuk 6 bulan ke depan sebesar Rp3.600.000,00 dan dicatat pada akun 'Beban Iklan'. Ayat jurnal penyesuaian pada tanggal 31 Desember 2026 adalah...",
+                options: [
+                    "(D) Iklan Dibayar di Muka Rp2.400.000,00 ; (K) Beban Iklan Rp2.400.000,00",
+                    "(D) Beban Iklan Rp1.200.000,00 ; (K) Iklan Dibayar di Muka Rp1.200.000,00",
+                    "(D) Iklan Dibayar di Muka Rp1.200.000,00 ; (K) Beban Iklan Rp1.200.000,00",
+                    "(D) Beban Iklan Rp2.400.000,00 ; (K) Iklan Dibayar di Muka Rp2.400.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Dicatat sebagai beban saat bayar → catat yang belum terpakai. Sudah terpakai Nov–Des (2 bulan), belum terpakai 4 bulan = (4/6) × Rp3.600.000 = Rp2.400.000,00. Jurnal: (D) Iklan Dibayar di Muka, (K) Beban Iklan."
+            },
+            {
+                id: 308,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Peralatan kantor dengan harga perolehan Rp25.000.000,00 disusutkan sebesar 10% per tahun. Ayat jurnal penyesuaian yang dicatat pada akhir tahun adalah...",
+                options: [
+                    "(D) Beban Penyusutan Peralatan Rp2.500.000,00 ; (K) Akumulasi Penyusutan Peralatan Rp2.500.000,00",
+                    "(D) Beban Penyusutan Peralatan Rp2.500.000,00 ; (K) Peralatan Rp2.500.000,00",
+                    "(D) Akumulasi Penyusutan Peralatan Rp2.500.000,00 ; (K) Beban Penyusutan Peralatan Rp2.500.000,00",
+                    "(D) Beban Penyusutan Peralatan Rp2.500.000,00 ; (K) Kas Rp2.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Penyusutan tahunan = 10% × Rp25.000.000 = Rp2.500.000,00. Jurnal penyesuaiannya mendebit Beban Penyusutan Peralatan dan mengkredit akun kontra aset Akumulasi Penyusutan Peralatan."
+            },
+            {
+                id: 309,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Pada tanggal 31 Desember 2026 masih terdapat gaji karyawan bulan Desember yang belum dibayarkan karena baru akan dibayar tanggal 3 Januari 2027 sebesar Rp4.500.000,00. Jurnal penyesuaian per 31 Desember 2026 adalah...",
+                options: [
+                    "(D) Beban Gaji Rp4.500.000,00 ; (K) Utang Gaji Rp4.500.000,00",
+                    "(D) Utang Gaji Rp4.500.000,00 ; (K) Kas Rp4.500.000,00",
+                    "(D) Beban Gaji Rp4.500.000,00 ; (K) Kas Rp4.500.000,00",
+                    "(D) Gaji Dibayar di Muka Rp4.500.000,00 ; (K) Beban Gaji Rp4.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Beban yang sudah terjadi tetapi belum dibayar dicatat dengan mendebit Beban Gaji dan mengkredit Utang Gaji."
+            },
+            {
+                id: 310,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Dalam Kertas Kerja (Neraca Lajur) 10 kolom, apabila pada kolom Laba Rugi jumlah sisi Kredit lebih besar daripada jumlah sisi Debit, kondisi tersebut menunjukkan bahwa perusahaan mengalami...",
+                options: [
+                    "Laba bersih (selisihnya dipindahkan ke kolom Neraca sisi Kredit)",
+                    "Rugi bersih (selisihnya dipindahkan ke kolom Neraca sisi Debit)",
+                    "Laba bersih (selisihnya dipindahkan ke kolom Neraca sisi Debit)",
+                    "Rugi bersih (selisihnya dipindahkan ke kolom Neraca sisi Kredit)"
+                ],
+                correctIndex: 0,
+                explanation: "Pada kolom Laba Rugi, Kredit berisi Pendapatan dan Debit berisi Beban. Jika Kredit > Debit berarti Pendapatan > Beban (Laba Bersih), dan saldo laba menambah ekuitas di kolom Neraca sisi Kredit."
+            },
+            {
+                id: 311,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Dalam Neraca Lajur, saldo akun 'Akumulasi Penyusutan Gedung' dan 'Sewa Dibayar di Muka' pada kolom Neraca Saldo Disesuaikan selanjutnya akan dipindahkan ke kolom...",
+                options: [
+                    "Neraca (Akumulasi Penyusutan di Kredit, Sewa Dibayar di Muka di Debit)",
+                    "Laba Rugi (keduanya di sisi Debit)",
+                    "Neraca (keduanya di sisi Debit)",
+                    "Laba Rugi (Akumulasi Penyusutan di Kredit, Sewa Dibayar di Muka di Debit)"
+                ],
+                correctIndex: 0,
+                explanation: "Keduanya adalah akun riil sehingga masuk kolom Neraca. Sewa Dibayar di Muka adalah aset (Debit), sedangkan Akumulasi Penyusutan adalah akun kontra aset bersaldo normal Kredit."
+            },
+            {
+                id: 312,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Ayat jurnal penutup yang benar untuk menutup akun Prive pemilik sebesar Rp3.000.000,00 pada akhir periode akuntansi adalah...",
+                options: [
+                    "(D) Modal Pemilik Rp3.000.000,00 ; (K) Prive Rp3.000.000,00",
+                    "(D) Prive Rp3.000.000,00 ; (K) Modal Pemilik Rp3.000.000,00",
+                    "(D) Ikhtisar Laba Rugi Rp3.000.000,00 ; (K) Prive Rp3.000.000,00",
+                    "(D) Prive Rp3.000.000,00 ; (K) Kas Rp3.000.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Prive bersaldo normal Debit dan mengurangi Modal. Saat ditutup, Prive dikredit Rp3.000.000,00 dan Modal Pemilik didebit Rp3.000.000,00."
+            },
+            {
+                id: 313,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Jika perusahaan memperoleh Laba Bersih sebesar Rp16.500.000,00 pada akhir periode, maka jurnal penutup untuk memindahkan saldo Ikhtisar Laba Rugi ke akun Modal adalah...",
+                options: [
+                    "(D) Ikhtisar Laba Rugi Rp16.500.000,00 ; (K) Modal Pemilik Rp16.500.000,00",
+                    "(D) Modal Pemilik Rp16.500.000,00 ; (K) Ikhtisar Laba Rugi Rp16.500.000,00",
+                    "(D) Ikhtisar Laba Rugi Rp16.500.000,00 ; (K) Pendapatan Jasa Rp16.500.000,00",
+                    "(D) Kas Rp16.500.000,00 ; (K) Modal Pemilik Rp16.500.000,00"
+                ],
+                correctIndex: 0,
+                explanation: "Laba bersih menambah Modal pemilik (Kredit), sehingga jurnal penutupnya adalah mendebit Ikhtisar Laba Rugi dan mengkredit Modal Pemilik."
+            },
+            {
+                id: 314,
+                topicId: 3,
+                topicName: "Bab 3: Siklus Perusahaan Jasa",
+                question: "Akun-akun berikut ini yang masih tercantum di dalam Neraca Saldo Setelah Penutupan (NSSP) adalah...",
+                options: [
+                    "Kas, Peralatan, Akumulasi Penyusutan, Utang Usaha, dan Modal Akhir",
+                    "Kas, Piutang Usaha, Pendapatan Jasa, dan Beban Gaji",
+                    "Modal Awal, Prive, Ikhtisar Laba Rugi, dan Utang Bank",
+                    "Pendapatan Jasa, Beban Sewa, Beban Perlengkapan, dan Modal Akhir"
+                ],
+                correctIndex: 0,
+                explanation: "Setelah jurnal penutup diposting, seluruh akun nominal (Pendapatan, Beban), Ikhtisar Laba Rugi, dan Prive saldonya menjadi nol (0). NSSP hanya memuat akun riil (Aset, Liabilitas, dan Modal Akhir)."
+            }
+        ];
+
+        /* =====================================================================
+           4. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE (KELAS 12 KEY)
+           ===================================================================== */
+        const STORAGE_KEY = 'ruang_belajar_ekonomi_kls12_v1';
+
+        let appState = {
+            completedModules: [], // array of module ids [1, 2, 3]
+            quizHistory: [],      // array of { date, mode, score, correct, total, time }
+            wrongQuestionIds: []  // array of question ids that user got wrong and hasn't mastered yet
+        };
+
+        let currentView = 'dashboard';
+        let activeModuleId = 1;
+        let selectedQuizCount = 10;
+
+        let quizSession = {
+            isActive: false,
+            mode: 'regular',
+            modeLabel: '',
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {},
+            secondsElapsed: 0,
+            timerInterval: null,
+            lastResultData: null
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
+                        quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+                        wrongQuestionIds: Array.isArray(parsed.wrongQuestionIds) ? parsed.wrongQuestionIds : []
+                    };
+                }
+            } catch (e) {
+                console.error("Gagal membaca localStorage:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Gagal menyimpan ke localStorage:", e);
+            }
+            updateGlobalProgressUI();
+        }
+
+        /* =====================================================================
+           5. NAVIGATION & UI HELPERS
+           ===================================================================== */
+        function navigateTo(viewName) {
+            if (quizSession.isActive && viewName !== 'evaluasi') {
+                showModal(
+                    "Keluar dari Sesi Kuis?",
+                    "Sesi evaluasi sedang berlangsung. Jika kamu berpindah halaman sekarang, jawaban pada sesi ini tidak akan tersimpan.",
+                    "Ya, Keluar",
+                    () => {
+                        stopQuizTimer();
+                        quizSession.isActive = false;
+                        resetToQuizSetup();
+                        switchView(viewName);
+                    }
+                );
+                return;
+            }
+            switchView(viewName);
+        }
+
+        function switchView(viewName) {
+            currentView = viewName;
+
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-brand-700', 'shadow-xs');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeDeskBtn = document.getElementById(`nav-desk-${viewName}`);
+            if (activeDeskBtn) {
+                activeDeskBtn.classList.add('bg-white', 'text-brand-700', 'shadow-xs');
+                activeDeskBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-600');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMobBtn = document.getElementById(`nav-mob-${viewName}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('text-brand-600');
+                activeMobBtn.classList.remove('text-slate-500');
+            }
+
+            if (viewName === 'dashboard') renderDashboard();
+            if (viewName === 'materi') renderMateriView();
+            if (viewName === 'contoh') renderContohSoal();
+            if (viewName === 'evaluasi' && !quizSession.isActive && document.getElementById('quiz-result-panel').classList.contains('hidden')) {
+                updateRetryWrongBanner();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateGlobalProgressUI() {
+            const totalModules = MODULES_DATA.length;
+            const doneCount = appState.completedModules.length;
+            const pct = Math.round((doneCount / totalModules) * 100);
+            document.getElementById('header-progress-text').textContent = `${pct}%`;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
+
+            text.textContent = message;
+            icon.className = type === 'success' 
+                ? 'fa-solid fa-circle-check text-emerald-400' 
+                : 'fa-solid fa-circle-info text-amber-400';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        let modalConfirmCallback = null;
+        function showModal(title, message, confirmText, onConfirm, isDanger = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const btnConfirm = document.getElementById('modal-btn-confirm');
+            btnConfirm.textContent = confirmText;
+
+            if (isDanger) {
+                btnConfirm.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition';
+                document.getElementById('modal-icon-box').className = 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0';
+            } else {
+                btnConfirm.className = 'px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition';
+                document.getElementById('modal-icon-box').className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0';
+            }
+
+            modalConfirmCallback = onConfirm;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            modalConfirmCallback = null;
+        }
+
+        document.getElementById('modal-btn-confirm').addEventListener('click', () => {
+            if (typeof modalConfirmCallback === 'function') {
+                modalConfirmCallback();
+            }
+            closeModal();
+        });
+
+        /* =====================================================================
+           6. RENDER DASHBOARD
+           ===================================================================== */
+        function renderDashboard() {
+            updateGlobalProgressUI();
+
+            document.getElementById('stat-modul-done').textContent = appState.completedModules.length;
+            document.getElementById('stat-quiz-count').textContent = appState.quizHistory.length;
+            document.getElementById('stat-wrong-bank').textContent = appState.wrongQuestionIds.length;
+
+            if (appState.quizHistory.length > 0) {
+                const maxScore = Math.max(...appState.quizHistory.map(h => h.score));
+                document.getElementById('stat-high-score').textContent = maxScore;
+            } else {
+                document.getElementById('stat-high-score').textContent = '-';
+            }
+
+            const modContainer = document.getElementById('dashboard-module-list');
+            modContainer.innerHTML = MODULES_DATA.map(mod => {
+                const isDone = appState.completedModules.includes(mod.id);
+                return `
+                    <div onclick="openModuleDirectly(${mod.id})" class="group p-4 rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white hover:border-brand-300'} transition cursor-pointer flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white'} flex items-center justify-center transition shrink-0">
+                                <i class="fa-solid ${mod.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${isDone ? 'text-emerald-600' : 'text-brand-600'}">${mod.shortTitle}</span>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-900 group-hover:text-brand-700 transition">${mod.title}</h4>
+                                <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${mod.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0">
+                            ${isDone 
+                                ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-check"></i> Selesai</span>`
+                                : `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold group-hover:bg-brand-100 group-hover:text-brand-700">Buka <i class="fa-solid fa-chevron-right text-[10px]"></i></span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const histContainer = document.getElementById('dashboard-history-list');
+            if (appState.quizHistory.length === 0) {
+                histContainer.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+                        <i class="fa-solid fa-clipboard-question text-2xl text-slate-300 mb-2"></i>
+                        <p class="text-xs text-slate-500">Belum ada riwayat nilai kuis. Kerjakan evaluasi untuk mengukur pemahamanmu!</p>
+                    </div>
+                `;
+            } else {
+                const reversed = [...appState.quizHistory].reverse();
+                histContainer.innerHTML = reversed.map(item => {
+                    let badgeColor = item.score >= 75 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800';
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${item.mode}</p>
+                                <p class="text-[11px] text-slate-500">${item.date} • Benar ${item.correct}/${item.total} (${item.time})</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg font-display font-extrabold text-sm ${badgeColor}">
+                                ${item.score}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function openModuleDirectly(modId) {
+            activeModuleId = modId;
+            navigateTo('materi');
+        }
+
+        function openResetModal() {
+            showModal(
+                "Reset Semua Progres Belajar?",
+                "Seluruh status bab yang telah dipelajari, riwayat skor kuis, dan daftar soal salah akan dihapus dari perangkat ini.",
+                "Hapus Progres",
+                () => {
+                    appState = { completedModules: [], quizHistory: [], wrongQuestionIds: [] };
+                    saveState();
+                    renderDashboard();
+                    showToast("Progres belajar berhasil direset.", "info");
+                },
+                true
+            );
+        }
+
+        /* =====================================================================
+           7. RENDER MODUL MATERI
+           ===================================================================== */
+        function renderMateriView() {
+            const sidebar = document.getElementById('materi-sidebar-list');
+            sidebar.innerHTML = MODULES_DATA.map(mod => {
+                const isActive = mod.id === activeModuleId;
+                const isDone = appState.completedModules.includes(mod.id);
+                return `
+                    <button onclick="selectModule(${mod.id})" class="w-full text-left p-3 rounded-xl transition flex items-center justify-between gap-2 ${isActive ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20' : 'hover:bg-slate-100 text-slate-700'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <i class="fa-solid ${mod.icon} ${isActive ? 'text-white' : 'text-brand-600'} w-5 text-center shrink-0"></i>
+                            <span class="text-xs sm:text-sm font-semibold truncate">${mod.shortTitle}</span>
+                        </div>
+                        ${isDone ? `<i class="fa-solid fa-circle-check ${isActive ? 'text-emerald-300' : 'text-emerald-500'} text-sm shrink-0"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const mod = MODULES_DATA.find(m => m.id === activeModuleId) || MODULES_DATA[0];
+            const isDone = appState.completedModules.includes(mod.id);
+            const container = document.getElementById('materi-content-container');
+
+            const prevMod = MODULES_DATA.find(m => m.id === mod.id - 1);
+            const nextMod = MODULES_DATA.find(m => m.id === mod.id + 1);
+
+            container.innerHTML = `
+                <div class="border-b border-slate-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-bold mb-2">${mod.shortTitle}</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">${mod.title}</h2>
+                        <p class="text-sm text-slate-500 mt-1">${mod.subtitle}</p>
+                    </div>
+                    <button onclick="toggleModuleComplete(${mod.id})" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-brand-600 hover:bg-brand-700 text-white shadow-xs'}">
+                        <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'}"></i>
+                        ${isDone ? 'Sudah Dipelajari' : 'Tandai Sudah Dipelajari'}
+                    </button>
+                </div>
+
+                ${mod.content}
+
+                <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    ${prevMod 
+                        ? `<button onclick="selectModule(${prevMod.id})" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> ${prevMod.shortTitle}</button>`
+                        : `<div></div>`
+                    }
+                    ${nextMod 
+                        ? `<button onclick="selectModule(${nextMod.id})" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">${nextMod.shortTitle} <i class="fa-solid fa-arrow-right"></i></button>`
+                        : `<button onclick="navigateTo('contoh')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2">Lanjut ke Contoh Bertahap <i class="fa-solid fa-stairs"></i></button>`
+                    }
+                </div>
+            `;
+        }
+
+        function selectModule(id) {
+            activeModuleId = id;
+            renderMateriView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleModuleComplete(id) {
+            const idx = appState.completedModules.indexOf(id);
+            if (idx === -1) {
+                appState.completedModules.push(id);
+                showToast("Mantap! Bab ditandai sudah dipelajari.");
+            } else {
+                appState.completedModules.splice(idx, 1);
+                showToast("Status dipelajari dibatalkan.", "info");
+            }
+            saveState();
+            renderMateriView();
+        }
+
+        /* =====================================================================
+           8. RENDER CONTOH SOAL & PEMBAHASAN BERTAHAP (INTERACTIVE STEP REVEAL)
+           ===================================================================== */
+        let revealedStepsMap = {}; // track how many steps revealed per example id
+
+        function renderContohSoal() {
+            const filterVal = document.getElementById('filter-contoh-topik').value;
+            const filtered = filterVal === 'all' 
+                ? CONTOH_SOAL_DATA 
+                : CONTOH_SOAL_DATA.filter(item => item.topicId === parseInt(filterVal));
+
+            const container = document.getElementById('contoh-soal-list');
+            container.innerHTML = filtered.map((item, idx) => {
+                const currentRevealed = revealedStepsMap[item.id] || 0;
+                const totalSteps = item.steps.length;
+                const isAllRevealed = currentRevealed >= totalSteps;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-display font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">${item.topicName}</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200">${item.difficulty}</span>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-400">Langkah terbuka: ${currentRevealed}/${totalSteps}</span>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                            ${item.question}
+                        </p>
+
+                        <!-- Action Buttons: Buka Langkah Berikutnya / Tampilkan Semua / Sembunyikan -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            ${!isAllRevealed ? `
+                                <button onclick="revealNextStep(${item.id}, ${totalSteps})" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs">
+                                    <i class="fa-solid fa-shoe-prints"></i> ${currentRevealed === 0 ? 'Mulai Pembahasan (Langkah 1)' : `Buka Langkah ${currentRevealed + 1}`}
+                                </button>
+                                <button onclick="revealAllSteps(${item.id}, ${totalSteps})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                                    Tampilkan Semua Langkah
+                                </button>
+                            ` : `
+                                <button onclick="hideAllSteps(${item.id})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-eye-slash"></i> Tutup Pembahasan
+                                </button>
+                            `}
+                        </div>
+
+                        <!-- Revealed Steps Container -->
+                        ${currentRevealed > 0 ? `
+                            <div class="pt-3 border-t border-slate-100 space-y-3">
+                                ${item.steps.slice(0, currentRevealed).map((st, sIdx) => `
+                                    <div class="p-3.5 rounded-xl fade-in ${sIdx === totalSteps - 1 ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+                                        <p class="text-xs font-extrabold uppercase tracking-wide ${sIdx === totalSteps - 1 ? 'text-emerald-700' : 'text-brand-700'} mb-1">
+                                            ${st.label}
+                                        </p>
+                                        <pre class="font-mono text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${st.content}</pre>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function revealNextStep(id, totalSteps) {
+            const cur = revealedStepsMap[id] || 0;
+            if (cur < totalSteps) {
+                revealedStepsMap[id] = cur + 1;
+                renderContohSoal();
+            }
+        }
+
+        function revealAllSteps(id, totalSteps) {
+            revealedStepsMap[id] = totalSteps;
+            renderContohSoal();
+        }
+
+        function hideAllSteps(id) {
+            revealedStepsMap[id] = 0;
+            renderContohSoal();
+        }
+
+        /* =====================================================================
+           9. ENGINE SIMULASI EVALUASI & PENGACAKAN (FISHER-YATES SHUFFLE)
+           ===================================================================== */
+        function selectQuizCount(count) {
+            selectedQuizCount = count;
+            document.querySelectorAll('.quiz-count-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-900');
+                btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById(`btn-count-${count}`);
+            activeBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            activeBtn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-900');
+        }
+
+        function updateRetryWrongBanner() {
+            const banner = document.getElementById('retry-wrong-banner');
+            const countSpan = document.getElementById('retry-wrong-count');
+            if (appState.wrongQuestionIds.length > 0) {
+                banner.classList.remove('hidden');
+                countSpan.textContent = appState.wrongQuestionIds.length;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            const indexedOptions = rawQuestion.options.map((optText, idx) => ({
+                text: optText,
+                isCorrect: idx === rawQuestion.correctIndex
+            }));
+            const shuffledOptions = shuffleArray(indexedOptions);
+            const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+            return {
+                id: rawQuestion.id,
+                topicId: rawQuestion.topicId,
+                topicName: rawQuestion.topicName,
+                question: rawQuestion.question,
+                options: shuffledOptions.map(o => o.text),
+                correctIndex: newCorrectIndex,
+                explanation: rawQuestion.explanation
+            };
+        }
+
+        function startQuiz() {
+            const topicVal = document.getElementById('quiz-topic-select').value;
+            let pool = topicVal === 'all' 
+                ? [...QUESTION_BANK] 
+                : QUESTION_BANK.filter(q => q.topicId === parseInt(topicVal));
+
+            const shuffledPool = shuffleArray(pool);
+            const finalRawQuestions = shuffledPool.slice(0, Math.min(selectedQuizCount, shuffledPool.length));
+
+            const modeLabel = topicVal === 'all' 
+                ? `Evaluasi Umum (${finalRawQuestions.length} Soal)` 
+                : `Latihan Bab ${topicVal} (${finalRawQuestions.length} Soal)`;
+
+            initQuizSession(finalRawQuestions, 'regular', modeLabel);
+        }
+
+        function startWrongQuestionsQuiz() {
+            const wrongRaw = QUESTION_BANK.filter(q => appState.wrongQuestionIds.includes(q.id));
+            if (wrongRaw.length === 0) return;
+
+            const shuffledPool = shuffleArray(wrongRaw);
+            initQuizSession(shuffledPool, 'wrong_retry', `Ulangi Soal Salah (${shuffledPool.length} Soal)`);
+        }
+
+        function initQuizSession(rawQuestionsList, mode, modeLabel) {
+            quizSession = {
+                isActive: true,
+                mode: mode,
+                modeLabel: modeLabel,
+                questions: rawQuestionsList.map(q => prepareShuffledQuestion(q)),
+                currentIndex: 0,
+                userAnswers: {},
+                secondsElapsed: 0,
+                timerInterval: null,
+                lastResultData: null
+            };
+
+            document.getElementById('quiz-setup-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+            document.getElementById('quiz-mode-badge').textContent = modeLabel;
+            document.getElementById('quiz-total-num').textContent = quizSession.questions.length;
+
+            startQuizTimer();
+            renderActiveQuestion();
+            renderQuestionNavGrid();
+        }
+
+        function startQuizTimer() {
+            stopQuizTimer();
+            document.getElementById('quiz-timer').textContent = "00:00";
+            quizSession.timerInterval = setInterval(() => {
+                quizSession.secondsElapsed++;
+                document.getElementById('quiz-timer').textContent = formatTime(quizSession.secondsElapsed);
+            }, 1000);
+        }
+
+        function stopQuizTimer() {
+            if (quizSession.timerInterval) {
+                clearInterval(quizSession.timerInterval);
+                quizSession.timerInterval = null;
+            }
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function renderActiveQuestion() {
+            const idx = quizSession.currentIndex;
+            const q = quizSession.questions[idx];
+            const total = quizSession.questions.length;
+            const chosenOpt = quizSession.userAnswers[idx];
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('question-topic-tag').textContent = q.topicName;
+            document.getElementById('question-text').textContent = q.question;
+
+            const statusTag = document.getElementById('question-status-tag');
+            if (chosenOpt !== undefined) {
+                statusTag.textContent = "Sudah dijawab";
+                statusTag.className = "text-xs font-bold text-emerald-600";
+            } else {
+                statusTag.textContent = "Belum dijawab";
+                statusTag.className = "text-xs font-medium text-slate-400";
+            }
+
+            const answeredCount = Object.keys(quizSession.userAnswers).length;
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById('quiz-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = q.options.map((optText, optIdx) => {
+                const isSelected = chosenOpt === optIdx;
+                return `
+                    <button type="button" onclick="selectAnswer(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${isSelected ? 'border-brand-600 bg-brand-50/80 shadow-xs' : 'border-slate-200 hover:border-brand-300 bg-white'}">
+                        <span class="w-8 h-8 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 transition ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base ${isSelected ? 'font-semibold text-brand-950' : 'text-slate-700'} pt-1 leading-snug">
+                            ${optText}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === total - 1) {
+                nextBtn.innerHTML = `Selesai & Nilai <i class="fa-solid fa-check"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center gap-2";
+                nextBtn.onclick = confirmFinishQuiz;
+            } else {
+                nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition flex items-center gap-2";
+                nextBtn.onclick = nextQuestion;
+            }
+
+            renderQuestionNavGrid();
+        }
+
+        function selectAnswer(optIdx) {
+            quizSession.userAnswers[quizSession.currentIndex] = optIdx;
+            renderActiveQuestion();
+        }
+
+        function prevQuestion() {
+            if (quizSession.currentIndex > 0) {
+                quizSession.currentIndex--;
+                renderActiveQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizSession.currentIndex < quizSession.questions.length - 1) {
+                quizSession.currentIndex++;
+                renderActiveQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            quizSession.currentIndex = idx;
+            renderActiveQuestion();
+        }
+
+        function renderQuestionNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = quizSession.questions.map((_, idx) => {
+                const isCurrent = idx === quizSession.currentIndex;
+                const isAnswered = quizSession.userAnswers[idx] !== undefined;
+
+                let cls = "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                if (isAnswered) cls = "bg-brand-600 text-white border border-brand-600";
+                if (isCurrent) cls += " ring-2 ring-offset-1 ring-amber-500 font-extrabold";
+
+                return `
+                    <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold transition ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function confirmFinishQuiz() {
+            const total = quizSession.questions.length;
+            const answered = Object.keys(quizSession.userAnswers).length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah kamu yakin ingin menyelesaikan evaluasi sekarang?`
+                : `Semua ${total} soal sudah terjawab. Kumpulkan jawaban sekarang untuk melihat skor akhir dan pembahasannya?`;
+
+            showModal("Selesaikan Evaluasi?", msg, "Ya, Koreksi Sekarang", finishAndGradeQuiz);
+        }
+
+        function finishAndGradeQuiz() {
+            stopQuizTimer();
+            quizSession.isActive = false;
+
+            const total = quizSession.questions.length;
+            let correctCount = 0;
+            const wrongQuestionsInThisSession = [];
+
+            const reviewItems = quizSession.questions.map((q, idx) => {
+                const userChoice = quizSession.userAnswers[idx];
+                const isCorrect = userChoice === q.correctIndex;
+
+                if (isCorrect) {
+                    correctCount++;
+                    appState.wrongQuestionIds = appState.wrongQuestionIds.filter(id => id !== q.id);
+                } else {
+                    wrongQuestionsInThisSession.push(q);
+                    if (!appState.wrongQuestionIds.includes(q.id)) {
+                        appState.wrongQuestionIds.push(q.id);
+                    }
+                }
+
+                return {
+                    number: idx + 1,
+                    questionObj: q,
+                    userChoice: userChoice,
+                    isCorrect: isCorrect
+                };
+            });
+
+            const wrongCount = total - correctCount;
+            const score = Math.round((correctCount / total) * 100);
+            const timeStr = formatTime(quizSession.secondsElapsed);
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            appState.quizHistory.push({
+                date: dateStr,
+                mode: quizSession.modeLabel,
+                score: score,
+                correct: correctCount,
+                total: total,
+                time: timeStr
+            });
+            saveState();
+
+            quizSession.lastResultData = {
+                score,
+                correctCount,
+                wrongCount,
+                timeStr,
+                reviewItems,
+                wrongRawQuestions: wrongQuestionsInThisSession.map(wq => QUESTION_BANK.find(orig => orig.id === wq.id))
+            };
+
+            renderQuizResult();
+        }
+
+        function renderQuizResult() {
+            const data = quizSession.lastResultData;
+            document.getElementById('quiz-active-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+            document.getElementById('result-score').textContent = data.score;
+            document.getElementById('result-correct').textContent = data.correctCount;
+            document.getElementById('result-wrong').textContent = data.wrongCount;
+            document.getElementById('result-time').textContent = data.timeStr;
+
+            const badge = document.getElementById('result-badge');
+            if (data.score >= 75) {
+                badge.textContent = "Tuntas! Memenuhi KKM (75)";
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-700";
+            } else {
+                badge.textContent = "Belum Tuntas (KKM 75) • Pelajari Pembahasan";
+                badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800";
+            }
+
+            const retryBtn = document.getElementById('btn-retry-session-wrong');
+            if (data.wrongCount > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('session-wrong-count').textContent = data.wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            filterResultReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterResultReview(filterType) {
+            const btnAll = document.getElementById('rev-filter-all');
+            const btnWrong = document.getElementById('rev-filter-wrong');
+
+            if (filterType === 'all') {
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white";
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            } else {
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white";
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            }
+
+            const items = filterType === 'all' 
+                ? quizSession.lastResultData.reviewItems 
+                : quizSession.lastResultData.reviewItems.filter(i => !i.isCorrect);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('result-review-list');
+
+            if (items.length === 0) {
+                container.innerHTML = `<p class="text-sm text-emerald-700 font-semibold text-center py-6 bg-emerald-50 rounded-xl">Luar biasa! Semua jawaban kamu pada sesi ini sudah benar.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const q = item.questionObj;
+                const userAnsText = item.userChoice !== undefined 
+                    ? `${letters[item.userChoice]}. ${q.options[item.userChoice]}` 
+                    : "Tidak dijawab";
+                const correctAnsText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md font-bold text-xs ${item.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                    Soal #${item.number}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-500">${q.topicName}</span>
+                            </div>
+                            <span class="text-xs font-extrabold ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                <i class="fa-solid ${item.isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                                ${item.isCorrect ? 'Benar' : 'Salah'}
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-semibold text-slate-900">${q.question}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl ${item.isCorrect ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
+                                <span class="block text-[11px] font-bold uppercase opacity-75">Jawaban Kamu:</span>
+                                <span class="font-semibold">${userAnsText}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-100/70 text-emerald-950">
+                                <span class="block text-[11px] font-bold uppercase opacity-75">Kunci Jawaban Benar:</span>
+                                <span class="font-semibold">${correctAnsText}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-brand-700"><i class="fa-solid fa-lightbulb mr-1"></i> Pembahasan:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retryCurrentSessionWrong() {
+            const wrongList = quizSession.lastResultData.wrongRawQuestions;
+            if (!wrongList || wrongList.length === 0) return;
+
+            const shuffled = shuffleArray(wrongList);
+            initQuizSession(shuffled, 'wrong_retry', `Ulangi Soal Salah (${shuffled.length} Soal)`);
+        }
+
+        function resetToQuizSetup() {
+            document.getElementById('quiz-active-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-setup-panel').classList.remove('hidden');
+            updateRetryWrongBanner();
+        }
+
+        /* =====================================================================
+           10. INITIALIZATION ON PAGE LOAD
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            switchView('dashboard');
+        });
+    </script>
+</body>
+</html>
